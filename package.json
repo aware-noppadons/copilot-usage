@@ -1,0 +1,21 @@
+{
+  "name": "multi-agent-copilot",
+  "version": "1.0.0",
+  "description": "The template of the project includes: * Define standard list of MCP server * Define list of agents * Define list of prompts * Define list of tasks * Define list of document templates * Define implementation standard",
+  "main": "index.js",
+  "dependencies": {
+    "playwright": "^1.54.2",
+    "playwright-core": "^1.54.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@gitlab2.aware.co.th:noppadon.s/multi-agent-copilot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

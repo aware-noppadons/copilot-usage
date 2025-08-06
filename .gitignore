@@ -1,0 +1,27 @@
+# OS-specific temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+
+# Node/Python/other common
+node_modules/
+__pycache__/
+*.pyc
+
+# Logs and temp
+*.log
+*.tmp
+*.swp
+
+# Others
+.idea/
+.env
+.env.*
+
+# MCP downloadable artifacts
+sonarqube/
+*.jar
+*.zip
