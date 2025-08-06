@@ -4,6 +4,7 @@
   "description": "The template of the project includes: * Define standard list of MCP server * Define list of agents * Define list of prompts * Define list of tasks * Define list of document templates * Define implementation standard",
   "main": "index.js",
   "dependencies": {
+    "express": "^5.1.0",
     "playwright": "^1.54.2",
     "playwright-core": "^1.54.2"
   },

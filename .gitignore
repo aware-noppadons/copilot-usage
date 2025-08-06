@@ -25,3 +25,4 @@ __pycache__/
 sonarqube/
 *.jar
 *.zip
+node_modules/
