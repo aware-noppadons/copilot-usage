@@ -1,6 +1,19 @@
 #!/bin/bash
 # Master script to start all MCP servers
 
+echo "Setting up Python virtual environment and installing dependencies..."
+if [ ! -d "venv" ]; then
+  python3 -m venv venv
+fi
+source venv/bin/activate
+pip install --upgrade pip
+pip install flask
+
+echo "Setting up Node.js dependencies..."
+if [ -f "package.json" ]; then
+  npm install express
+fi
+
 echo "Starting all MCP servers..."
 echo "==============================="
 
