@@ -1,7 +1,27 @@
-# Multi-Agent Prompt: Implement
+# Multi-Agent Prompt: Implement (MCP-Enhanced)
 
 ## Purpose
-Coordinate multiple agents to implement source code and comprehensive test scripts based on analysis phase outputs. Ensure all code passes unit tests and system tests before completion.
+Coordinate multiple agents to implement source code and comprehensive test scripts based on analysis phase outputs. Ensure all code passes unit tests and system tests before completion. This prompt leverages Model Context Protocol (MCP) servers for enhanced code generation, pattern reuse, and quality assurance.
+
+## MCP SERVER INTEGRATION
+**CRITICAL**: This prompt MUST utilize the following MCP servers for enhanced implementation capabilities:
+
+### Required MCP Servers
+1. **Memory Server** (`/memory/*`) - Store and retrieve code patterns, implementation templates, and best practices
+2. **Context7 Server** (`/context7/*`) - Maintain implementation context across agent handoffs and code modules
+3. **Sequential Thinking Server** (`/thinking/*`) - Step-by-step code design and implementation logic
+4. **Serena Server** (`/serena/*`) - Automate development workflows, CI/CD, and testing processes
+5. **Time Server** (`/time/*`) - Track development milestones and sprint progress
+6. **Taskmaster Server** (`/taskmaster/*`) - Coordinate development tasks and dependencies
+
+### MCP Implementation Protocol
+During implementation, you MUST:
+1. **Query Memory Server** for proven code patterns, frameworks, and implementation approaches
+2. **Use Context7** to maintain design context from analysis phase and coordinate between developers
+3. **Apply Sequential Thinking** for complex algorithm design and code architecture
+4. **Automate via Serena** the build, test, and deployment workflows
+5. **Store code patterns in Memory** for reuse and organizational learning
+6. **Track progress via Taskmaster** for project coordination
 
 ## CRITICAL RESPONSE FORMAT
 **YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
@@ -9,6 +29,8 @@ Coordinate multiple agents to implement source code and comprehensive test scrip
 ## **[Agent-Name]** [Section Title]
 ```
 **Use horizontal rules (---) to separate agent responses.**
+
+**EACH AGENT MUST also include MCP integration calls for code generation and quality assurance.**
 
 ## Expected Deliverables
 
@@ -148,24 +170,57 @@ Coordinate multiple agents to implement source code and comprehensive test scrip
 ## Agent Interaction Protocol
 
 ### Response Format Requirements
-**CRITICAL**: Each agent MUST format their responses with clear attribution headers:
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers AND include MCP integration calls:
 
 ```markdown
 ## **System-Analyst** Implementation Planning
 
-[System-Analyst content here]
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=code_patterns,implementation_frameworks`
+- Context Fetch: `GET /context7/analysis` - Retrieve analysis phase context
+- Sequential Thinking: `POST /thinking/plan` for implementation breakdown
+
+**System-Analyst speaking:** [Begin agent response here with clear identification]
+
+[System-Analyst content here including MCP-enhanced implementation planning]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store?tags=implementation_patterns` - Save coding patterns
+- Context Update: `POST /context7/implementation` - Update implementation context
 
 ---
 
 ## **System-Tester** Testing Strategy
 
-[System-Tester content here]
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=testing_patterns,quality_frameworks`
+- Context Fetch: `GET /context7/implementation` - Retrieve implementation context
+- Sequential Thinking: `POST /thinking/test_design` for test strategy
+
+**System-Tester speaking:** [Begin agent response here with clear identification]
+
+[System-Tester content here including MCP-enhanced testing strategy]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store?tags=testing_patterns` - Save testing approaches
+- Taskmaster Assign: `POST /taskmaster/assign` - Create testing tasks
 
 ---
 
 ## **Automated-Tester** User Acceptance Testing
 
-[Automated-Tester content here]
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=automation_patterns,user_journey_tests`
+- Context Fetch: `GET /context7/implementation` - Retrieve implementation context
+- Sequential Thinking: `POST /thinking/user_scenarios` for test automation
+
+**Automated-Tester speaking:** [Begin agent response here with clear identification]
+
+[Automated-Tester content here including MCP-enhanced automation testing]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store?tags=automation_patterns` - Save automation scripts
+- Serena Trigger: `POST /serena/workflow/testing` - Automate test execution
 
 ---
 
@@ -176,13 +231,17 @@ Coordinate multiple agents to implement source code and comprehensive test scrip
 
 ### Agent Persona Instructions
 When responding, you MUST:
-1. **Switch agent personas** throughout your response
-2. **Use the exact agent attribution format** shown above
-3. **Speak from each agent's perspective** using first-person when appropriate
-4. **Include the agent name in bold with double asterisks** in section headers
-5. **Separate each agent's contribution** with horizontal rules (---)
-6. **Create actual files** in the specified `./generated_doc/implementation/` directory
-7. **Reference the created files** in your response with proper file paths
+1. **Query MCP servers first** to retrieve relevant code patterns and implementation templates
+2. **Switch agent personas** throughout your response with MCP-enhanced development capabilities
+3. **Use the exact agent attribution format** shown above with MCP integration calls
+4. **Start each agent section with "**Agent-Name** speaking:"** to clearly identify the speaking agent
+5. **Speak from each agent's perspective** using first-person and referencing MCP-retrieved patterns
+6. **Include MCP server calls** for both code generation and quality assurance workflows
+7. **Include the agent name in bold with double asterisks** in section headers
+8. **Separate each agent's contribution** with horizontal rules (---)
+9. **Create actual files** in the specified `./generated_doc/implementation/` directory
+10. **Reference the created files** in your response with proper file paths
+11. **Store implementation patterns in MCP servers** for future reuse
 
 ### File Creation Requirements
 Each agent MUST create their deliverable files using the file paths specified in the Expected Deliverables section. Example:
