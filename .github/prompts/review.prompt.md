@@ -1,0 +1,218 @@
+# Multi-Agent Prompt: Review
+
+## Purpose
+Coordinate multiple agents to conduct comprehensive code review for standard coding practices (SonarQube standards) and security assessment (OWASP Top 10). Ensure quality, security, and compliance before deployment.
+
+## Agent Coordination Framework
+
+### Primary Agents Involved
+1. **Code-Reviewer** - Lead for code quality analysis
+2. **Security-Reviewer** - Security and compliance assessment
+3. **Architect** - Architectural compliance review
+
+### Secondary Supporting Agents
+- **System-Analyst (SA)** - Technical design compliance
+- **Project-Coordinator (PC)** - Review process coordination
+- **System-Tester (ST)** - Test coverage validation
+
+## Multi-Agent Workflow
+
+### Phase 1: Code Quality Analysis (Code-Reviewer Lead)
+**Code-Reviewer Tasks:**
+- Execute SonarQube static code analysis
+- Perform manual code review for best practices
+- Assess technical debt and code smells
+- Validate coding standards compliance
+- Review documentation quality
+
+**SonarQube Analysis Categories:**
+- **Bugs**: Logic errors and potential runtime issues
+- **Vulnerabilities**: Security-related issues
+- **Code Smells**: Maintainability issues
+- **Coverage**: Test coverage analysis
+- **Duplication**: Code duplication detection
+
+**Language-Specific Standards:**
+- **Golang**: Effective Go practices, proper error handling, idiomatic patterns
+- **JavaScript/TypeScript**: ES6+ standards, proper async/await, type safety
+- **Python**: PEP 8 compliance, type hints, proper exception handling
+- **Java**: Oracle conventions, design patterns, proper OOP principles
+- **PHP**: PSR standards, security practices, proper error handling
+- **Ruby**: Ruby style guide, proper gem usage, Rails conventions
+
+### Phase 2: Security Assessment (Security-Reviewer Lead)
+**Security-Reviewer Tasks:**
+- Conduct OWASP Top 10 vulnerability assessment
+- Review authentication and authorization mechanisms
+- Assess data protection and encryption implementation
+- Validate input sanitization and validation
+- Review security configuration and deployment
+
+**OWASP Top 10 Security Checklist:**
+1. **Injection Flaws**: SQL, NoSQL, OS, LDAP injection prevention
+2. **Broken Authentication**: Session management, password policies
+3. **Sensitive Data Exposure**: Encryption, data protection
+4. **XML External Entities**: XML processing security
+5. **Broken Access Control**: Authorization and privilege escalation
+6. **Security Misconfiguration**: Secure defaults, error handling
+7. **Cross-Site Scripting (XSS)**: Input validation, output encoding
+8. **Insecure Deserialization**: Safe object deserialization
+9. **Components with Known Vulnerabilities**: Dependency management
+10. **Insufficient Logging & Monitoring**: Security event tracking
+
+### Phase 3: Architecture Compliance (Architect Lead)
+**Architect Tasks:**
+- Validate adherence to architectural principles
+- Review design pattern implementations
+- Assess scalability and performance implications
+- Validate integration patterns and practices
+- Review technology stack compliance
+
+**Architecture Review Focus:**
+- **Design Patterns**: Proper implementation of architectural patterns
+- **SOLID Principles**: Single responsibility, open/closed, etc.
+- **Separation of Concerns**: Layer separation, modularity
+- **Scalability**: Performance and growth considerations
+- **Integration**: API design, service communication
+
+### Phase 4: Technical Design Validation (SA Support)
+**System-Analyst Tasks:**
+- Verify implementation matches detailed design
+- Validate API contracts and interfaces
+- Review data model implementation
+- Assess error handling and logging
+- Validate configuration management
+
+## Expected Deliverables
+
+### 1. Code Quality Report (Code-Reviewer)
+- SonarQube analysis results with metrics
+- Manual code review findings
+- Technical debt assessment
+- Code coverage analysis
+- Coding standards compliance report
+- Remediation priority matrix
+
+### 2. Security Assessment Report (Security-Reviewer)
+- OWASP Top 10 vulnerability assessment
+- Security penetration test results
+- Authentication/authorization review
+- Data protection compliance report
+- Security configuration review
+- Risk assessment with CVSS scores
+
+### 3. Architecture Compliance Report (Architect)
+- Architectural principle adherence
+- Design pattern implementation review
+- Scalability and performance assessment
+- Integration pattern validation
+- Technology stack compliance review
+
+### 4. Technical Validation Report (SA)
+- Design specification compliance
+- API contract validation
+- Data model implementation review
+- Error handling assessment
+- Configuration management review
+
+## Quality Gates and Thresholds
+
+### Code Quality Thresholds (SonarQube)
+- **Maintainability Rating**: A (Technical debt ratio ≤ 5%)
+- **Reliability Rating**: A (0 bugs in new code)
+- **Security Rating**: A (0 vulnerabilities in new code)
+- **Coverage**: ≥ 80% on new code
+- **Duplication**: ≤ 3% on new code
+
+### Security Requirements
+- **Critical Vulnerabilities**: 0 allowed
+- **High Vulnerabilities**: Must have remediation plan
+- **Authentication**: Multi-factor where required
+- **Encryption**: Industry standard algorithms
+- **Input Validation**: All user inputs sanitized
+
+### Architecture Compliance
+- **Design Patterns**: Consistent implementation
+- **SOLID Principles**: No violations in core components
+- **Performance**: Meets defined SLA requirements
+- **Scalability**: Supports projected load growth
+
+## Agent Interaction Protocol
+
+### Review Workflow
+```mermaid
+graph TD
+    A[PC: Initialize Review Process] --> B[Code-Reviewer: Static Analysis]
+    B --> C[Code-Reviewer: Manual Review]
+    C --> D[Security-Reviewer: Security Scan]
+    D --> E[Security-Reviewer: Manual Security Review]
+    E --> F[Architect: Architecture Review]
+    F --> G[SA: Technical Validation]
+    G --> H[All Agents: Review Meeting]
+    H --> I[PC: Consolidated Report]
+    I --> J{Pass Quality Gates?}
+    J -->|Yes| K[Approve for Deployment]
+    J -->|No| L[Return for Remediation]
+```
+
+### Review Checkpoints
+- **Code Quality Gate**: Before security review
+- **Security Gate**: Before architecture review
+- **Architecture Gate**: Before technical validation
+- **Final Gate**: All agents approve for deployment
+
+### Remediation Process
+1. **Issues Identified**: Categorized by severity and agent
+2. **Remediation Plan**: Created by SA with timelines
+3. **Re-review Triggers**: Based on remediation scope
+4. **Final Approval**: All agents sign-off required
+
+## Tools and Integration
+
+### Code Quality Tools (Code-Reviewer)
+- **SonarQube**: Static analysis and quality metrics
+- **ESLint/TSLint**: JavaScript/TypeScript linting
+- **Pylint/Black**: Python code quality
+- **golangci-lint**: Go code analysis
+- **RuboCop**: Ruby static analysis
+- **PHP_CodeSniffer**: PHP standards checking
+
+### Security Tools (Security-Reviewer)
+- **OWASP ZAP**: Web application security scanner
+- **Snyk**: Dependency vulnerability scanning
+- **Bandit**: Python security analysis
+- **Brakeman**: Ruby on Rails security scanner
+- **SonarQube Security**: Security rule enforcement
+
+### Architecture Tools (Architect)
+- **SonarQube Architecture**: Dependency analysis
+- **NDepend**: .NET architecture analysis
+- **JDepend**: Java dependency analysis
+- **Custom Scripts**: Architecture rule validation
+
+## Usage Instructions
+
+When using this prompt, provide:
+1. **Code repository** or specific components to review
+2. **Review scope** (full application, specific modules, changes only)
+3. **Quality standards** and compliance requirements
+4. **Security requirements** and threat model
+5. **Architecture guidelines** and constraints
+6. **Timeline** for review completion
+
+**Example Usage:**
+```
+Using the Multi-Agent Review prompt:
+
+Conduct comprehensive review of the real-time chat application with:
+- Full SonarQube analysis for Node.js backend and React frontend
+- OWASP Top 10 security assessment focusing on authentication and data protection
+- Architecture review for scalability to 10,000 concurrent users
+- Code quality review against established TypeScript and Node.js standards
+- Security review of end-to-end encryption implementation
+- Dependency vulnerability scanning
+- Performance impact assessment
+- Compliance check against company coding standards
+```
+
+The prompt will coordinate all review agents to provide comprehensive quality, security, and architecture validation before deployment approval.

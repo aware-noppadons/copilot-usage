@@ -3,8 +3,14 @@
 Thumbs.db
 Desktop.ini
 
-# VS Code
+# VS Code (keep settings but ignore personal workspace files)
 .vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/keybindings.json
+!.vscode/markdown.json
+!.vscode/copilot-snippets.json
 
 # Node/Python/other common
 node_modules/
