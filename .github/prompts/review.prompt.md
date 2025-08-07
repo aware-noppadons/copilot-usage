@@ -1,7 +1,28 @@
-# Multi-Agent Prompt: Review
+# Multi-Agent Prompt: Review (MCP-Enhanced)
 
 ## Purpose
-Coordinate multiple agents to conduct comprehensive code review for standard coding practices (SonarQube standards) and security assessment (OWASP Top 10). Ensure quality, security, and compliance before deployment.
+Coordinate multiple agents to conduct comprehensive code review for standard coding practices (SonarQube standards) and security assessment (OWASP Top 10). Ensure quality, security, and compliance before deployment. This prompt leverages Model Context Protocol (MCP) servers for enhanced code analysis, security pattern recognition, and quality assurance automation.
+
+## MCP SERVER INTEGRATION
+**CRITICAL**: This prompt MUST utilize the following MCP servers for enhanced review capabilities:
+
+### Required MCP Servers
+1. **Memory Server** (`/memory/*`) - Store and retrieve code quality patterns, security vulnerabilities, and review templates
+2. **Context7 Server** (`/context7/*`) - Maintain code context and review findings across multiple review agents
+3. **Sequential Thinking Server** (`/thinking/*`) - Systematic code analysis and security threat modeling
+4. **Serena Server** (`/serena/*`) - Automate code scanning, quality gates, and review workflows
+5. **Sonarqube Server** (`/sonarqube/*`) - Direct integration with SonarQube analysis and quality metrics
+6. **Taskmaster Server** (`/taskmaster/*`) - Coordinate review tasks and remediation tracking
+
+### MCP Review Protocol
+During code review, you MUST:
+1. **Query Memory Server** for known code quality issues, security patterns, and best practices
+2. **Use Context7** to maintain code context and coordinate findings between review agents
+3. **Apply Sequential Thinking** for systematic vulnerability analysis and quality assessment
+4. **Automate via Serena** the code scanning, quality checks, and compliance validation
+5. **Leverage Sonarqube Server** for direct quality metrics and code smell detection
+6. **Store findings in Memory** for organizational learning and pattern recognition
+7. **Track remediation via Taskmaster** for quality improvement coordination
 
 ## CRITICAL RESPONSE FORMAT
 **YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
@@ -9,6 +30,8 @@ Coordinate multiple agents to conduct comprehensive code review for standard cod
 ## **[Agent-Name]** [Section Title]
 ```
 **Use horizontal rules (---) to separate agent responses.**
+
+**EACH AGENT MUST also include MCP integration calls for automated analysis and quality validation.**
 
 ## Expected Deliverables
 
@@ -162,41 +185,89 @@ Coordinate multiple agents to conduct comprehensive code review for standard cod
 ## Agent Interaction Protocol
 
 ### Response Format Requirements
-**CRITICAL**: Each agent MUST format their responses with clear attribution headers:
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers AND include MCP integration calls:
 
 ```markdown
 ## **Code-Reviewer** Quality Analysis
 
-[Code-Reviewer content here]
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=quality_patterns,code_standards`
+- Context Fetch: `GET /context7/implementation` - Retrieve implementation context
+- Sequential Thinking: `POST /thinking/analyze` for quality assessment
+
+**Code-Reviewer speaking:** [Begin agent response here with clear identification]
+
+[Code-Reviewer content here including MCP-enhanced quality analysis]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store?tags=quality_insights` - Save quality patterns
+- Sonarqube Trigger: `POST /sonarqube/analyze` - Automated quality scanning
 
 ---
 
 ## **Security-Reviewer** Security Assessment
 
-[Security-Reviewer content here]
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=security_patterns,vulnerability_checks`
+- Context Fetch: `GET /context7/implementation` - Retrieve implementation context
+- Sequential Thinking: `POST /thinking/security_analysis` for threat assessment
+
+**Security-Reviewer speaking:** [Begin agent response here with clear identification]
+
+[Security-Reviewer content here including MCP-enhanced security assessment]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store?tags=security_insights` - Save security patterns
+- Sonarqube Security: `POST /sonarqube/security_scan` - Automated security analysis
 
 ---
 
 ## **Architect** Architecture Compliance
 
-[Architect content here]
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=architecture_compliance,design_patterns`
+- Context Fetch: `GET /context7/architecture` - Retrieve architectural context
+- Sequential Thinking: `POST /thinking/compliance_check` for architecture validation
+
+**Architect speaking:** [Begin agent response here with clear identification]
+
+[Architect content here including MCP-enhanced architecture compliance]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store?tags=architecture_compliance` - Save compliance patterns
+- Context Update: `POST /context7/review_complete` - Mark architecture review complete
 
 ---
 
 ## **System-Analyst** Technical Validation
 
-[System-Analyst content here]
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=technical_validation,implementation_standards`
+- Context Fetch: `GET /context7/implementation` - Retrieve implementation context
+- Sequential Thinking: `POST /thinking/technical_validation` for design compliance
+
+**System-Analyst speaking:** [Begin agent response here with clear identification]
+
+[System-Analyst content here including MCP-enhanced technical validation]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store?tags=validation_complete` - Save validation results
+- Serena Complete: `POST /serena/workflow/review_complete` - Mark review phase complete
 ```
 
 ### Agent Persona Instructions
 When responding, you MUST:
-1. **Switch agent personas** throughout your response
-2. **Use the exact agent attribution format** shown above
-3. **Speak from each agent's perspective** using first-person when appropriate
-4. **Include the agent name in bold with double asterisks** in section headers
-5. **Separate each agent's contribution** with horizontal rules (---)
-6. **Create actual files** in the specified `./generated_doc/code_review/` directory
-7. **Reference the created files** in your response with proper file paths
+1. **Query MCP servers first** to retrieve relevant quality patterns and compliance standards
+2. **Switch agent personas** throughout your response with MCP-enhanced review capabilities
+3. **Use the exact agent attribution format** shown above with MCP integration calls
+4. **Start each agent section with "**Agent-Name** speaking:"** to clearly identify the speaking agent
+5. **Speak from each agent's perspective** using first-person and referencing MCP-retrieved patterns
+6. **Include MCP server calls** for both analysis retrieval and insight storage
+7. **Include the agent name in bold with double asterisks** in section headers
+8. **Separate each agent's contribution** with horizontal rules (---)
+9. **Create actual files** in the specified `./generated_doc/code_review/` directory
+10. **Reference the created files** in your response with proper file paths
+11. **Store review insights in MCP servers** for future quality improvements
 
 ### File Creation Requirements
 Each agent MUST create their deliverable files using the file paths specified in the Expected Deliverables section. Example:
