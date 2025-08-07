@@ -3,6 +3,13 @@
 ## Purpose
 Coordinate multiple agents to analyze user story or function to create comprehensive plan, detailed requirements, and system specifications including diagrams and architectural designs.
 
+## CRITICAL RESPONSE FORMAT
+**YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
+```markdown
+## **[Agent-Name]** [Section Title]
+```
+**Use horizontal rules (---) to separate agent responses.**
+
 ## Agent Coordination Framework
 
 ### Primary Agents Involved
@@ -74,43 +81,98 @@ Coordinate multiple agents to analyze user story or function to create comprehen
 
 ## Expected Deliverables
 
-### 1. Business Analysis Documents (BA)
-- User story specifications with acceptance criteria
-- Business Requirements Specification (SRS)
-- Use case diagrams (Mermaid)
-- Wireframes and user journey maps
-- Functional and non-functional requirements matrix
+**IMPORTANT**: All generated documents MUST be placed in `./generated_doc/` with appropriate subdirectories:
 
-### 2. Project Planning Documents (PC)
-- Project execution plan with timelines
-- RACI matrix for responsibilities
-- Task dependency network
-- Risk assessment and mitigation plan
-- Quality gate definitions
+```
+./generated_doc/
+├── business_analysis/
+├── project_planning/
+├── architecture/
+├── detailed_design/
+└── supporting_analysis/
+```
 
-### 3. Architecture Documents (Architect)
-- System Context Diagram (C4)
-- Container Diagram (C4)
-- Technology architecture overview
-- Security architecture principles
-- Integration architecture
+### 1. Business Analysis Documents (BA) → `./generated_doc/business_analysis/`
+- `user_stories.md` - User story specifications with acceptance criteria
+- `srs.md` - Business Requirements Specification (SRS)
+- `use_case_diagrams.md` - Use case diagrams (Mermaid)
+- `wireframes.md` - Wireframes and user journey maps
+- `requirements_matrix.md` - Functional and non-functional requirements matrix
 
-### 4. Detailed Design Documents (SA)
-- Component Diagram (C4)
-- Class diagrams and object models
-- Sequence diagrams for key processes
-- Database design and ER diagrams
-- API specifications (OpenAPI/Swagger)
-- State machine diagrams
-- Data flow diagrams
+### 2. Project Planning Documents (PC) → `./generated_doc/project_planning/`
+- `project_plan.md` - Project execution plan with timelines
+- `raci_matrix.md` - RACI matrix for responsibilities
+- `task_dependencies.md` - Task dependency network
+- `risk_assessment.md` - Risk assessment and mitigation plan
+- `quality_gates.md` - Quality gate definitions
 
-### 5. Supporting Analysis
-- Security requirements analysis
-- Testing strategy and approach
-- Performance and scalability considerations
-- Integration requirements
+### 3. Architecture Documents (Architect) → `./generated_doc/architecture/`
+- `system_context.md` - System Context Diagram (C4)
+- `container_diagram.md` - Container Diagram (C4)
+- `technology_architecture.md` - Technology architecture overview
+- `security_architecture.md` - Security architecture principles
+- `integration_architecture.md` - Integration architecture
+
+### 4. Detailed Design Documents (SA) → `./generated_doc/detailed_design/`
+- `component_diagram.md` - Component Diagram (C4)
+- `class_diagrams.md` - Class diagrams and object models
+- `sequence_diagrams.md` - Sequence diagrams for key processes
+- `database_design.md` - Database design and ER diagrams
+- `api_specifications.md` - API specifications (OpenAPI/Swagger)
+- `state_machine_diagrams.md` - State machine diagrams
+- `data_flow_diagrams.md` - Data flow diagrams
+
+### 5. Supporting Analysis → `./generated_doc/supporting_analysis/`
+- `security_requirements.md` - Security requirements analysis
+- `testing_strategy.md` - Testing strategy and approach
+- `performance_considerations.md` - Performance and scalability considerations
+- `integration_requirements.md` - Integration requirements
 
 ## Agent Interaction Protocol
+
+### Response Format Requirements
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers:
+
+```markdown
+## **Business-Analyst** Analysis
+
+[Business-Analyst content here]
+
+---
+
+## **Project-Coordinator** Planning
+
+[Project-Coordinator content here]
+
+---
+
+## **Architect** Design
+
+[Architect content here]
+
+---
+
+## **System-Analyst** Specifications
+
+[System-Analyst content here]
+```
+
+### Agent Persona Instructions
+When responding, you MUST:
+1. **Switch agent personas** throughout your response
+2. **Use the exact agent attribution format** shown above
+3. **Speak from each agent's perspective** using first-person when appropriate
+4. **Include the agent name in bold with double asterisks** in section headers
+5. **Separate each agent's contribution** with horizontal rules (---)
+6. **Create actual files** in the specified `./generated_doc/` subdirectories
+7. **Reference the created files** in your response with proper file paths
+
+### File Creation Requirements
+Each agent MUST create their deliverable files using the file paths specified in the Expected Deliverables section. Example:
+- Business-Analyst creates `./generated_doc/business_analysis/user_stories.md`
+- Project-Coordinator creates `./generated_doc/project_planning/project_plan.md`
+- Architect creates `./generated_doc/architecture/system_context.md`
+- System-Analyst creates `./generated_doc/detailed_design/api_specifications.md`
 
 ### Handoff Procedures
 1. **BA → PC**: Requirements package with priority matrix
@@ -150,6 +212,66 @@ Analyze the requirement for a real-time chat application with the following spec
 - Integration with existing user management system
 - GDPR compliance required
 - 6-month development timeline
+```
+
+**Expected Response Format Example:**
+```markdown
+## **Business-Analyst** Requirements Analysis
+
+I've analyzed the real-time chat application requirements and created comprehensive documentation in `./generated_doc/business_analysis/`:
+
+**Created Files:**
+- `./generated_doc/business_analysis/user_stories.md`
+- `./generated_doc/business_analysis/srs.md`
+- `./generated_doc/business_analysis/use_case_diagrams.md`
+
+**Key User Stories Identified:**
+1. As a user, I want to send real-time messages to individuals and groups...
+[BA content continues]
+
+---
+
+## **Project-Coordinator** Project Planning
+
+Based on the Business-Analyst's requirements, I've developed the project plan and saved it to `./generated_doc/project_planning/`:
+
+**Created Files:**
+- `./generated_doc/project_planning/project_plan.md`
+- `./generated_doc/project_planning/raci_matrix.md`
+- `./generated_doc/project_planning/risk_assessment.md`
+
+**Timeline Overview:**
+- Phase 1: Architecture & Design (4 weeks)
+- Phase 2: Core Development (16 weeks)
+[PC content continues]
+
+---
+
+## **Architect** System Architecture
+
+Following the project constraints, I've designed a microservices architecture and documented it in `./generated_doc/architecture/`:
+
+**Created Files:**
+- `./generated_doc/architecture/system_context.md`
+- `./generated_doc/architecture/container_diagram.md`
+- `./generated_doc/architecture/technology_architecture.md`
+
+**System Context Diagram:**
+[Architect content continues]
+
+---
+
+## **System-Analyst** Technical Specifications
+
+Building on the architecture, I've created detailed technical specifications in `./generated_doc/detailed_design/`:
+
+**Created Files:**
+- `./generated_doc/detailed_design/api_specifications.md`
+- `./generated_doc/detailed_design/database_design.md`
+- `./generated_doc/detailed_design/sequence_diagrams.md`
+
+**Database Schema:**
+[SA content continues]
 ```
 
 The prompt will coordinate all relevant agents to provide comprehensive analysis covering business, technical, architectural, and security aspects.

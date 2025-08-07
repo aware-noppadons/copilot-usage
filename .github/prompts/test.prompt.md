@@ -3,6 +3,28 @@
 ## Purpose
 Coordinate multiple agents to execute comprehensive functional testing since unit and system tests are handled during implementation. Focus on end-to-end validation, user experience, and acceptance testing.
 
+## CRITICAL RESPONSE FORMAT
+**YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
+```markdown
+## **[Agent-Name]** [Section Title]
+```
+**Use horizontal rules (---) to separate agent responses.**
+
+## Expected Deliverables
+
+**IMPORTANT**: All generated testing documents MUST be placed in `./generated_doc/testing/` with appropriate file organization:
+
+### Testing Documents → `./generated_doc/testing/`
+- `test_strategy.md` - Comprehensive functional testing strategy
+- `test_scenarios.md` - User acceptance test scenarios and scripts
+- `traceability_matrix.md` - Requirements to test case mapping
+- `cross_platform_plan.md` - Multi-platform testing approach
+- `automation_scripts.md` - Robot Framework and Cypress test automation
+- `performance_test_plan.md` - Load and performance testing strategy
+- `accessibility_checklist.md` - Accessibility compliance testing
+- `user_experience_validation.md` - UX testing and validation results
+- `test_execution_report.md` - Complete testing results and outcomes
+
 ## Agent Coordination Framework
 
 ### Primary Agents Involved
@@ -158,6 +180,49 @@ Coordinate multiple agents to execute comprehensive functional testing since uni
    - Help documentation accuracy
 
 ## Agent Interaction Protocol
+
+### Response Format Requirements
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers:
+
+```markdown
+## **Automated-Tester** Functional Testing
+
+[Automated-Tester content here]
+
+---
+
+## **System-Tester** Performance Validation
+
+[System-Tester content here]
+
+---
+
+## **Business-Analyst** Requirements Validation
+
+[Business-Analyst content here]
+
+---
+
+## **Project-Coordinator** Test Coordination
+
+[Project-Coordinator content here]
+```
+
+### Agent Persona Instructions
+When responding, you MUST:
+1. **Switch agent personas** throughout your response
+2. **Use the exact agent attribution format** shown above
+3. **Speak from each agent's perspective** using first-person when appropriate
+4. **Include the agent name in bold with double asterisks** in section headers
+5. **Separate each agent's contribution** with horizontal rules (---)
+6. **Create actual files** in the specified `./generated_doc/testing/` directory
+7. **Reference the created files** in your response with proper file paths
+
+### File Creation Requirements
+Each agent MUST create their deliverable files using the file paths specified in the Expected Deliverables section. Example:
+- Automated-Tester creates `./generated_doc/testing/test_strategy.md`
+- System-Tester creates `./generated_doc/testing/performance_test_plan.md`
+- Business-Analyst creates `./generated_doc/testing/user_experience_validation.md`
 
 ### Test Execution Workflow
 ```mermaid

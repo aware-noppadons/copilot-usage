@@ -3,6 +3,28 @@
 ## Purpose
 Coordinate multiple agents to conduct comprehensive code review for standard coding practices (SonarQube standards) and security assessment (OWASP Top 10). Ensure quality, security, and compliance before deployment.
 
+## CRITICAL RESPONSE FORMAT
+**YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
+```markdown
+## **[Agent-Name]** [Section Title]
+```
+**Use horizontal rules (---) to separate agent responses.**
+
+## Expected Deliverables
+
+**IMPORTANT**: All generated review documents MUST be placed in `./generated_doc/code_review/` with appropriate file organization:
+
+### Code Review Documents → `./generated_doc/code_review/`
+- `code_quality_report.md` - SonarQube analysis and code quality assessment
+- `security_assessment.md` - OWASP Top 10 vulnerability analysis
+- `architecture_compliance.md` - Architectural standards validation
+- `code_review_summary.md` - Comprehensive review findings
+- `technical_debt_analysis.md` - Code smell and maintainability issues
+- `security_recommendations.md` - Security improvement suggestions
+- `quality_improvement_plan.md` - Action items for code quality
+- `compliance_checklist.md` - Standards and regulation compliance
+- `deployment_readiness.md` - Go/no-go decision documentation
+
 ## Agent Coordination Framework
 
 ### Primary Agents Involved
@@ -138,6 +160,49 @@ Coordinate multiple agents to conduct comprehensive code review for standard cod
 - **Scalability**: Supports projected load growth
 
 ## Agent Interaction Protocol
+
+### Response Format Requirements
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers:
+
+```markdown
+## **Code-Reviewer** Quality Analysis
+
+[Code-Reviewer content here]
+
+---
+
+## **Security-Reviewer** Security Assessment
+
+[Security-Reviewer content here]
+
+---
+
+## **Architect** Architecture Compliance
+
+[Architect content here]
+
+---
+
+## **System-Analyst** Technical Validation
+
+[System-Analyst content here]
+```
+
+### Agent Persona Instructions
+When responding, you MUST:
+1. **Switch agent personas** throughout your response
+2. **Use the exact agent attribution format** shown above
+3. **Speak from each agent's perspective** using first-person when appropriate
+4. **Include the agent name in bold with double asterisks** in section headers
+5. **Separate each agent's contribution** with horizontal rules (---)
+6. **Create actual files** in the specified `./generated_doc/code_review/` directory
+7. **Reference the created files** in your response with proper file paths
+
+### File Creation Requirements
+Each agent MUST create their deliverable files using the file paths specified in the Expected Deliverables section. Example:
+- Code-Reviewer creates `./generated_doc/code_review/code_quality_report.md`
+- Security-Reviewer creates `./generated_doc/code_review/security_assessment.md`
+- Architect creates `./generated_doc/code_review/architecture_compliance.md`
 
 ### Review Workflow
 ```mermaid

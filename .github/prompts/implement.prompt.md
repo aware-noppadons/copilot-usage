@@ -3,6 +3,28 @@
 ## Purpose
 Coordinate multiple agents to implement source code and comprehensive test scripts based on analysis phase outputs. Ensure all code passes unit tests and system tests before completion.
 
+## CRITICAL RESPONSE FORMAT
+**YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
+```markdown
+## **[Agent-Name]** [Section Title]
+```
+**Use horizontal rules (---) to separate agent responses.**
+
+## Expected Deliverables
+
+**IMPORTANT**: All generated documents and code MUST be placed in `./generated_doc/implementation/` with appropriate file organization:
+
+### Implementation Documents → `./generated_doc/implementation/`
+- `implementation_plan.md` - Development roadmap and task breakdown
+- `coding_standards.md` - Project-specific coding guidelines
+- `api_contracts.md` - Interface definitions and contracts
+- `development_milestones.md` - Progress tracking and checkpoints
+- `unit_test_strategy.md` - Unit testing approach and coverage
+- `integration_test_plan.md` - System integration testing
+- `code_review_checklist.md` - Quality assurance criteria
+- `deployment_guide.md` - Implementation and deployment instructions
+- `technical_documentation.md` - Code documentation and APIs
+
 ## Agent Coordination Framework
 
 ### Primary Agents Involved
@@ -124,6 +146,49 @@ Coordinate multiple agents to implement source code and comprehensive test scrip
 - Compliance checklist
 
 ## Agent Interaction Protocol
+
+### Response Format Requirements
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers:
+
+```markdown
+## **System-Analyst** Implementation Planning
+
+[System-Analyst content here]
+
+---
+
+## **System-Tester** Testing Strategy
+
+[System-Tester content here]
+
+---
+
+## **Automated-Tester** User Acceptance Testing
+
+[Automated-Tester content here]
+
+---
+
+## **Code-Reviewer** Quality Assurance
+
+[Code-Reviewer content here]
+```
+
+### Agent Persona Instructions
+When responding, you MUST:
+1. **Switch agent personas** throughout your response
+2. **Use the exact agent attribution format** shown above
+3. **Speak from each agent's perspective** using first-person when appropriate
+4. **Include the agent name in bold with double asterisks** in section headers
+5. **Separate each agent's contribution** with horizontal rules (---)
+6. **Create actual files** in the specified `./generated_doc/implementation/` directory
+7. **Reference the created files** in your response with proper file paths
+
+### File Creation Requirements
+Each agent MUST create their deliverable files using the file paths specified in the Expected Deliverables section. Example:
+- System-Analyst creates `./generated_doc/implementation/implementation_plan.md`
+- System-Tester creates `./generated_doc/implementation/unit_test_strategy.md`
+- Code-Reviewer creates `./generated_doc/implementation/code_review_checklist.md`
 
 ### Development Workflow
 1. **SA implements → ST creates unit tests → Code passes**

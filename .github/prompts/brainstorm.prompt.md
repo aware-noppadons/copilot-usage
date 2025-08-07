@@ -3,6 +3,28 @@
 ## Purpose
 Coordinate multiple agents for deeper collaboration and discussion when complex decisions require team input. Create detailed tasks and facilitate structured problem-solving sessions.
 
+## CRITICAL RESPONSE FORMAT
+**YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
+```markdown
+## **[Agent-Name]** [Section Title]
+```
+**Use horizontal rules (---) to separate agent responses.**
+
+## Expected Deliverables
+
+**IMPORTANT**: All generated documents MUST be placed in `./generated_doc/brainstorm/` with appropriate file naming:
+
+### Brainstorming Session Documents → `./generated_doc/brainstorm/`
+- `session_agenda.md` - Structured agenda and objectives
+- `problem_definition.md` - Clear problem statement and context
+- `stakeholder_analysis.md` - Stakeholder mapping and concerns
+- `idea_generation.md` - Comprehensive idea catalog with attribution
+- `decision_matrix.md` - Evaluation criteria and scoring
+- `solution_recommendations.md` - Final recommendations with rationale
+- `action_plan.md` - Implementation roadmap and next steps
+- `risk_assessment.md` - Risk analysis and mitigation strategies
+- `session_summary.md` - Complete session documentation
+
 ## Agent Coordination Framework
 
 ### Primary Facilitator
@@ -216,6 +238,49 @@ graph TD
 - **Timeline Planning**: Implementation sequencing
 
 ## Agent Interaction Protocol
+
+### Response Format Requirements
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers:
+
+```markdown
+## **Project-Coordinator** Session Facilitation
+
+[Project-Coordinator content here]
+
+---
+
+## **Business-Analyst** Business Perspective
+
+[Business-Analyst content here]
+
+---
+
+## **Architect** Technical Architecture View
+
+[Architect content here]
+
+---
+
+## **System-Analyst** Implementation Analysis
+
+[System-Analyst content here]
+```
+
+### Agent Persona Instructions
+When responding, you MUST:
+1. **Switch agent personas** throughout your response
+2. **Use the exact agent attribution format** shown above
+3. **Speak from each agent's perspective** using first-person when appropriate
+4. **Include the agent name in bold with double asterisks** in section headers
+5. **Separate each agent's contribution** with horizontal rules (---)
+6. **Create actual files** in the specified `./generated_doc/brainstorm/` directory
+7. **Reference the created files** in your response with proper file paths
+
+### File Creation Requirements
+Each relevant agent MUST create their deliverable files using the file paths specified in the Expected Deliverables section. Example:
+- Project-Coordinator creates `./generated_doc/brainstorm/session_agenda.md`
+- Business-Analyst creates `./generated_doc/brainstorm/stakeholder_analysis.md`
+- All agents contribute to `./generated_doc/brainstorm/idea_generation.md`
 
 ### Brainstorming Session Flow
 ```mermaid
