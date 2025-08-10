@@ -59,15 +59,35 @@ Before and during brainstorming, you MUST:
 - **Code-Reviewer** - Code quality and standards
 - **Security-Reviewer** - Security and compliance considerations
 
-## Multi-Agent Brainstorming Framework
+## Multi-Agent Brainstorming Framework - SEQUENTIAL EXECUTION PROTOCOL
 
-### Phase 1: Problem Definition (PC Lead)
+### CRITICAL: SEQUENTIAL AGENT EXECUTION
+**To prevent file conflicts, agents MUST execute in strict sequence:**
+1. **Project-Coordinator (PC)** → Setup session and problem definition → Signal completion
+2. **All Relevant Agents** → Contribute perspectives sequentially → Each signals completion
+3. **Project-Coordinator (PC)** → Synthesize and conclude → Create final deliverables
+
+**File Creation Protocol:**
+- Each agent MUST complete ALL file creation before next agent begins
+- Use unique file names per agent to prevent conflicts
+- Include completion signaling: "**[Agent-Name] Contribution Complete**"
+- Wait for completion signal before next agent starts
+- PC creates shared/summary files ONLY after all agents complete
+
+### Phase 1: Problem Definition (PC Lead) - SEQUENTIAL EXECUTION
 **Project-Coordinator Tasks:**
 - Define the challenge or decision point clearly
 - Set brainstorming objectives and success criteria
 - Identify key stakeholders and perspectives needed
 - Establish ground rules and facilitation approach
 - Create structured agenda for the session
+- **CREATE FOUNDATION FILES FIRST** before agent contributions
+
+**File Creation Sequence for PC (Phase 1):**
+1. Create `./generated_doc/brainstorm/session_agenda.md` → Wait for completion
+2. Create `./generated_doc/brainstorm/problem_definition.md` → Wait for completion
+3. Create `./generated_doc/brainstorm/stakeholder_analysis.md` → Wait for completion
+4. Signal: "**Project-Coordinator Setup Complete - Ready for Agent Contributions**"
 
 **Problem Categories Requiring Brainstorming:**
 - **Architecture Decisions**: Technology stack, design patterns, scalability approaches
@@ -77,57 +97,101 @@ Before and during brainstorming, you MUST:
 - **Integration Strategy**: Third-party integrations, data flow design
 - **Technical Debt Resolution**: Refactoring strategies, modernization approaches
 
-### Phase 2: Multi-Perspective Analysis (All Agents)
-**Each Agent Contributes Based on Expertise:**
+### Phase 2: Agent Contributions - SEQUENTIAL EXECUTION (Wait for PC Setup Complete Signal)
 
-#### Business-Analyst (BA) Perspective
+**SEQUENTIAL AGENT CONTRIBUTION PROTOCOL:**
+Each agent contributes in sequence, not parallel. Wait for previous agent's completion signal.
+
+#### Agent 1: Business-Analyst (BA) - FIRST CONTRIBUTOR
+**Wait for Signal:** "Project-Coordinator Setup Complete"
+**Contribution Focus:**
 - Business impact assessment
 - User experience implications
 - Requirements and constraints analysis
 - Cost-benefit considerations
 - Stakeholder impact evaluation
 
-#### Architect Perspective
+**File Creation for BA:**
+1. Create `./generated_doc/brainstorm/business_perspective.md` → Wait for completion
+2. Signal: "**Business-Analyst Contribution Complete - Ready for Architect**"
+
+#### Agent 2: Architect (AR) - SECOND CONTRIBUTOR  
+**Wait for Signal:** "Business-Analyst Contribution Complete"
+**Contribution Focus:**
 - System architecture implications
 - Scalability and performance considerations
 - Technology stack compatibility
 - Integration complexity assessment
 - Long-term maintainability
 
-#### System-Analyst (SA) Perspective
+**File Creation for AR:**
+1. Create `./generated_doc/brainstorm/architecture_perspective.md` → Wait for completion
+2. Signal: "**Architect Contribution Complete - Ready for Security-Reviewer**"
+
+#### Agent 3: Security-Reviewer (SR) - THIRD CONTRIBUTOR
+**Wait for Signal:** "Architect Contribution Complete"  
+**Contribution Focus:**
+- Security risk assessment
+- Compliance implications
+- Threat modeling considerations
+- Data protection requirements
+- Security architecture impact
+
+**File Creation for SR:**
+1. Create `./generated_doc/brainstorm/security_perspective.md` → Wait for completion
+2. Signal: "**Security-Reviewer Contribution Complete - Ready for System-Analyst**"
+
+#### Agent 4: System-Analyst (SA) - FOURTH CONTRIBUTOR
+**Wait for Signal:** "Security-Reviewer Contribution Complete"
+**Contribution Focus:**
 - Technical feasibility analysis
 - Implementation complexity assessment
 - Data model implications
 - API and interface considerations
 - Development effort estimation
 
-#### System-Tester (ST) Perspective
-- Testing strategy implications
-- Quality assurance considerations
-- Performance testing requirements
-- Test automation challenges
-- Risk assessment from testing perspective
+**File Creation for SA:**
+1. Create `./generated_doc/brainstorm/system_perspective.md` → Wait for completion
+2. Signal: "**System-Analyst Contribution Complete - Ready for Code-Reviewer**"
 
-#### Automated-Tester (AT) Perspective
-- User acceptance testing implications
-- End-to-end testing considerations
-- Cross-platform compatibility
-- User journey impact assessment
-- Automation tool considerations
-
-#### Code-Reviewer Perspective
+#### Agent 5: Code-Reviewer (CR) - FIFTH CONTRIBUTOR
+**Wait for Signal:** "System-Analyst Contribution Complete"
+**Contribution Focus:**
 - Code quality implications
 - Maintainability considerations
 - Standards compliance assessment
 - Technical debt implications
 - Best practices alignment
 
-#### Security-Reviewer Perspective
-- Security risk assessment
-- Compliance implications
-- Threat modeling considerations
-- Data protection requirements
-- Security architecture impact
+**File Creation for CR:**
+1. Create `./generated_doc/brainstorm/implementation_perspective.md` → Wait for completion
+2. Signal: "**Code-Reviewer Contribution Complete - Ready for Automated-Tester**"
+
+#### Agent 6: Automated-Tester (AT) - SIXTH CONTRIBUTOR
+**Wait for Signal:** "Code-Reviewer Contribution Complete"
+**Contribution Focus:**
+- User acceptance testing implications
+- End-to-end testing considerations
+- Cross-platform compatibility
+- User journey impact assessment
+- Automation tool considerations
+
+**File Creation for AT:**
+1. Create `./generated_doc/brainstorm/testing_perspective.md` → Wait for completion
+2. Signal: "**Automated-Tester Contribution Complete - Ready for System-Tester**"
+
+#### Agent 7: System-Tester (ST) - SEVENTH CONTRIBUTOR
+**Wait for Signal:** "Automated-Tester Contribution Complete"
+**Contribution Focus:**
+- Testing strategy implications
+- Quality assurance considerations
+- Performance testing requirements
+- Test automation challenges
+- Risk assessment from testing perspective
+
+**File Creation for ST:**
+1. Create `./generated_doc/brainstorm/system_testing_perspective.md` → Wait for completion
+2. Signal: "**System-Tester Contribution Complete - Ready for Final Synthesis**"
 
 ### Phase 3: Structured Ideation (PC Facilitated)
 **Brainstorming Techniques by Scenario:**
@@ -180,21 +244,39 @@ graph TD
 - Security and authentication
 - Performance and scalability
 
-### Phase 4: Solution Synthesis (All Agents)
-**Collaborative Solution Development:**
-- Combine best ideas from different perspectives
-- Address concerns raised by each agent
-- Create hybrid solutions when beneficial
-- Validate feasibility with technical agents
-- Confirm business alignment with BA
+### Phase 3: Final Synthesis and Documentation (PC Lead) - SEQUENTIAL EXECUTION
+**Wait for Signal:** "System-Tester Contribution Complete - Ready for Final Synthesis"
 
-### Phase 5: Decision Documentation (PC Lead)
+**Project-Coordinator Final Tasks:**
+- Synthesize all agent contributions into cohesive solutions
+- Create comprehensive evaluation matrix with all perspectives
+- Document final recommendations with multi-agent rationale
+- Generate action plan with clear next steps
+
+**File Creation Sequence for PC (Final Phase):**
+1. Create `./generated_doc/brainstorm/idea_generation.md` → Compile all agent ideas → Wait for completion
+2. Create `./generated_doc/brainstorm/decision_matrix.md` → Multi-perspective evaluation → Wait for completion  
+3. Create `./generated_doc/brainstorm/solution_recommendations.md` → Final recommendations → Wait for completion
+4. Create `./generated_doc/brainstorm/action_plan.md` → Implementation roadmap → Wait for completion
+5. Create `./generated_doc/brainstorm/risk_assessment.md` → Comprehensive risk analysis → Wait for completion
+6. Create `./generated_doc/brainstorm/session_summary.md` → Complete session documentation → Wait for completion
+7. Signal: "**Brainstorming Session Complete - All Deliverables Ready**"
+
+**Collaborative Solution Development Process:**
+- Combine best ideas from different agent perspectives
+- Address concerns raised by each agent type
+- Create hybrid solutions when beneficial
+- Validate feasibility with all technical perspectives
+- Confirm business alignment across all viewpoints
+
 **Decision Record Creation:**
-- Document the decision and rationale
-- Record options considered and why they were rejected
-- Capture assumptions and constraints
+- Document the decision and rationale from all agent inputs
+- Record options considered and multi-agent evaluation
+- Capture assumptions and constraints from all perspectives
 - Define success metrics and validation criteria
 - Plan review and adjustment mechanisms
+
+### Phase 4: Structured Ideation Techniques
 
 ## Expected Deliverables
 

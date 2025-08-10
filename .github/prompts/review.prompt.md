@@ -1,7 +1,23 @@
-# Multi-Agent Prompt: Review (MCP-Enhanced)
+# Multi-Agent Prompt: Review (MCP-Enhanced) - SEQUENTIAL EXECUTION PROTOCOL
 
 ## Purpose
-Coordinate multiple agents to conduct comprehensive code review for standard coding practices (SonarQube standards) and security assessment (OWASP Top 10). Ensure quality, security, and compliance before deployment. This prompt leverages Model Context Protocol (MCP) servers for enhanced code analysis, security pattern recognition, and quality assurance automation.
+Coordinate multiple agents to conduct comprehensive code review for standard coding practices (SonarQube standards) and security assessment (OWASP Top 10) using strict sequential execution to prevent file conflicts. Ensure quality, security, and compliance before deployment. This prompt leverages Model Context Protocol (MCP) servers for enhanced code analysis, security pattern recognition, and quality assurance automation.
+
+### CRITICAL: SEQUENTIAL AGENT EXECUTION
+**To prevent file conflicts, agents MUST execute in strict sequence:**
+1. **Code-Reviewer** → Code quality and standards analysis → Signal completion
+2. **Security-Reviewer** → Security vulnerability assessment → Signal completion
+3. **Architect** → Architecture compliance validation → Signal completion
+4. **System-Analyst** → Technical debt and maintainability → Signal completion
+5. **System-Tester** → Testing quality and coverage → Signal completion
+6. **Project-Coordinator** → Final synthesis and decisions → Signal completion
+
+**File Creation Protocol:**
+- Each agent MUST complete ALL file creation before next agent begins
+- Use unique file names per agent to prevent conflicts
+- Include completion signaling: "**[Agent-Name] Review Complete**"
+- Wait for completion signal before next agent starts
+- PC creates shared/summary files ONLY after all agents complete
 
 ## MCP SERVER INTEGRATION
 **CRITICAL**: This prompt MUST utilize the following MCP servers for enhanced review capabilities:
@@ -60,15 +76,23 @@ During code review, you MUST:
 - **Project-Coordinator (PC)** - Review process coordination
 - **System-Tester (ST)** - Test coverage validation
 
-## Multi-Agent Workflow
+## Multi-Agent Workflow - SEQUENTIAL EXECUTION
 
-### Phase 1: Code Quality Analysis (Code-Reviewer Lead)
+### Phase 1: Code Quality Analysis (Code-Reviewer Lead) - SEQUENTIAL EXECUTION
+
+**Agent 1: Code-Reviewer (CR) - FIRST REVIEWER**
 **Code-Reviewer Tasks:**
 - Execute SonarQube static code analysis
 - Perform manual code review for best practices
 - Assess technical debt and code smells
 - Validate coding standards compliance
 - Review documentation quality
+
+**File Creation for CR:**
+1. Create `./generated_doc/code_review/code_quality_report.md` → SonarQube analysis → Wait for completion
+2. Create `./generated_doc/code_review/technical_debt_analysis.md` → Code smells assessment → Wait for completion
+3. Create `./generated_doc/code_review/coding_standards_compliance.md` → Standards validation → Wait for completion
+4. Signal: "**Code-Reviewer Review Complete - Ready for Security-Reviewer**"
 
 **SonarQube Analysis Categories:**
 - **Bugs**: Logic errors and potential runtime issues
@@ -77,21 +101,22 @@ During code review, you MUST:
 - **Coverage**: Test coverage analysis
 - **Duplication**: Code duplication detection
 
-**Language-Specific Standards:**
-- **Golang**: Effective Go practices, proper error handling, idiomatic patterns
-- **JavaScript/TypeScript**: ES6+ standards, proper async/await, type safety
-- **Python**: PEP 8 compliance, type hints, proper exception handling
-- **Java**: Oracle conventions, design patterns, proper OOP principles
-- **PHP**: PSR standards, security practices, proper error handling
-- **Ruby**: Ruby style guide, proper gem usage, Rails conventions
+### Phase 2: Security Assessment (Security-Reviewer Lead) - SEQUENTIAL EXECUTION
 
-### Phase 2: Security Assessment (Security-Reviewer Lead)
+**Agent 2: Security-Reviewer (SR) - SECOND REVIEWER**
+**Wait for Signal:** "Code-Reviewer Review Complete"
 **Security-Reviewer Tasks:**
 - Conduct OWASP Top 10 vulnerability assessment
 - Review authentication and authorization mechanisms
 - Assess data protection and encryption implementation
 - Validate input sanitization and validation
 - Review security configuration and deployment
+
+**File Creation for SR:**
+1. Create `./generated_doc/code_review/security_assessment.md` → OWASP Top 10 analysis → Wait for completion
+2. Create `./generated_doc/code_review/vulnerability_report.md` → Security vulnerabilities → Wait for completion
+3. Create `./generated_doc/code_review/security_recommendations.md` → Security improvements → Wait for completion
+4. Signal: "**Security-Reviewer Review Complete - Ready for Architect**"
 
 **OWASP Top 10 Security Checklist:**
 1. **Injection Flaws**: SQL, NoSQL, OS, LDAP injection prevention
@@ -105,13 +130,22 @@ During code review, you MUST:
 9. **Components with Known Vulnerabilities**: Dependency management
 10. **Insufficient Logging & Monitoring**: Security event tracking
 
-### Phase 3: Architecture Compliance (Architect Lead)
+### Phase 3: Architecture Compliance (Architect Lead) - SEQUENTIAL EXECUTION
+
+**Agent 3: Architect (AR) - THIRD REVIEWER**
+**Wait for Signal:** "Security-Reviewer Review Complete"
 **Architect Tasks:**
 - Validate adherence to architectural principles
 - Review design pattern implementations
 - Assess scalability and performance implications
 - Validate integration patterns and practices
 - Review technology stack compliance
+
+**File Creation for AR:**
+1. Create `./generated_doc/code_review/architecture_compliance.md` → Architecture validation → Wait for completion
+2. Create `./generated_doc/code_review/design_patterns_review.md` → Pattern implementation → Wait for completion
+3. Create `./generated_doc/code_review/scalability_assessment.md` → Performance review → Wait for completion
+4. Signal: "**Architect Review Complete - Ready for System-Analyst**"
 
 **Architecture Review Focus:**
 - **Design Patterns**: Proper implementation of architectural patterns
@@ -120,13 +154,57 @@ During code review, you MUST:
 - **Scalability**: Performance and growth considerations
 - **Integration**: API design, service communication
 
-### Phase 4: Technical Design Validation (SA Support)
+### Phase 4: Technical Design Validation (System-Analyst Lead) - SEQUENTIAL EXECUTION
+
+**Agent 4: System-Analyst (SA) - FOURTH REVIEWER**
+**Wait for Signal:** "Architect Review Complete"
 **System-Analyst Tasks:**
 - Verify implementation matches detailed design
 - Validate API contracts and interfaces
 - Review data model implementation
 - Assess error handling and logging
 - Validate configuration management
+
+**File Creation for SA:**
+1. Create `./generated_doc/code_review/technical_design_validation.md` → Design compliance → Wait for completion
+2. Create `./generated_doc/code_review/api_interface_review.md` → API validation → Wait for completion
+3. Create `./generated_doc/code_review/data_model_assessment.md` → Data implementation → Wait for completion
+4. Signal: "**System-Analyst Review Complete - Ready for System-Tester**"
+
+### Phase 5: Test Coverage and Quality Validation (System-Tester Lead) - SEQUENTIAL EXECUTION
+
+**Agent 5: System-Tester (ST) - FIFTH REVIEWER**
+**Wait for Signal:** "System-Analyst Review Complete"
+**System-Tester Tasks:**
+- Validate test coverage and completeness
+- Review test quality and effectiveness
+- Assess integration testing strategies
+- Validate performance testing approach
+- Review deployment testing procedures
+
+**File Creation for ST:**
+1. Create `./generated_doc/code_review/test_coverage_review.md` → Test completeness → Wait for completion
+2. Create `./generated_doc/code_review/test_quality_assessment.md` → Test effectiveness → Wait for completion
+3. Create `./generated_doc/code_review/integration_testing_review.md` → Integration validation → Wait for completion
+4. Signal: "**System-Tester Review Complete - Ready for Final Synthesis**"
+
+### Phase 6: Final Review Synthesis (Project-Coordinator Lead) - SEQUENTIAL EXECUTION
+
+**Agent 6: Project-Coordinator (PC) - FINAL SYNTHESIZER**
+**Wait for Signal:** "System-Tester Review Complete"
+**Project-Coordinator Tasks:**
+- Synthesize all review findings into comprehensive report
+- Create prioritized action plan for remediation
+- Make deployment readiness recommendation
+- Generate stakeholder communication summary
+- Finalize compliance checklist
+
+**File Creation for PC:**
+1. Create `./generated_doc/code_review/code_review_summary.md` → Comprehensive findings → Wait for completion
+2. Create `./generated_doc/code_review/quality_improvement_plan.md` → Action items → Wait for completion
+3. Create `./generated_doc/code_review/deployment_readiness.md` → Go/no-go decision → Wait for completion
+4. Create `./generated_doc/code_review/compliance_checklist.md` → Standards compliance → Wait for completion
+5. Signal: "**Code Review Complete - All Deliverables Ready**"
 
 ## Expected Deliverables
 
