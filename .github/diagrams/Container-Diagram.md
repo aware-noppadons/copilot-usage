@@ -19,15 +19,13 @@ Brief description of the system's architecture and container strategy.
 
 ### 3. Mermaid Diagram
 ```mermaid
-C4Container
-    title Container Diagram for [System Name]
+flowchart LR
+    User[User<br/>System user]
     
-    Person(user, "User", "System user")
-    
-    Container_Boundary(system, "[System Name]") {
-        Container(web, "Web Application", "React, TypeScript", "Provides UI and handles user interactions")
-        Container(api, "API Gateway", "Node.js, Express", "Handles API routing and authentication")
-        Container(service1, "Business Service", "Java, Spring Boot", "Handles business logic")
+    subgraph SystemBoundary[System Name]
+        Web[Web Application<br/>React, TypeScript<br/>Provides UI and handles user interactions]
+        API[API Gateway<br/>Node.js, Express<br/>Handles API routing and authentication]
+        Service1[Business Service<br/>Java, Spring Boot<br/>Handles business logic]
         Container(service2, "Data Service", "Python, FastAPI", "Manages data operations")
         ContainerDb(db, "Database", "PostgreSQL", "Stores application data")
         ContainerDb(cache, "Cache", "Redis", "Caches frequently accessed data")
@@ -56,10 +54,10 @@ C4Container
 │  └─────────────┘  └─────────────┘  └─────────────────────┘  │
 │                            │               │                │
 │                            ▼               ▼                │
-│                   ┌─────────────┐  ┌─────────────────────┐  │
-│                   │Data Service │  │Database             │  │
-│                   │Python/FastAPI│─▶│PostgreSQL           │  │
-│                   └─────────────┘  └─────────────────────┘  │
+│                  ┌──────────────┐  ┌─────────────────────┐  │
+│                  │Data Service  │  │Database             │  │
+│                  │Python/FastAPI│─▶│PostgreSQL           │  │
+│                  └──────────────┘  └─────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
 ```
 

@@ -87,14 +87,42 @@ Provides a comprehensive framework for documenting test cases that ensure thorou
 
 ### 8. Test Steps and Expected Results
 
-#### 8.1 Main Test Flow
+#### 8.1 Test Flow Visualization
+```mermaid
+flowchart TD
+    Start([Test Start]) --> Precond{Preconditions Met?}
+    Precond -->|No| Setup[Setup Environment]
+    Setup --> Precond
+    Precond -->|Yes| Step1[Execute Step 1]
+    Step1 --> Check1{Expected Result?}
+    Check1 -->|No| Fail1[Log Failure]
+    Check1 -->|Yes| Step2[Execute Step 2]
+    Step2 --> Check2{Expected Result?}
+    Check2 -->|No| Fail2[Log Failure]
+    Check2 -->|Yes| StepN[Execute Step N]
+    StepN --> CheckN{Expected Result?}
+    CheckN -->|No| FailN[Log Failure]
+    CheckN -->|Yes| Cleanup[Cleanup/Postconditions]
+    Fail1 --> Cleanup
+    Fail2 --> Cleanup
+    FailN --> Cleanup
+    Cleanup --> End([Test Complete])
+    
+    style Start fill:#90EE90
+    style End fill:#90EE90
+    style Fail1 fill:#FFB6C1
+    style Fail2 fill:#FFB6C1
+    style FailN fill:#FFB6C1
+```
+
+#### 8.2 Main Test Flow
 | Step | Action | Input Data | Expected Result | Actual Result | Status |
 |------|--------|------------|-----------------|---------------|--------|
 | 1 | [Detailed action to perform] | [Specific input values] | [Expected system response] | [To be filled during execution] | [Pass/Fail/N/A] |
 | 2 | [Next action] | [Input data] | [Expected result] | [Actual result] | [Status] |
 | 3 | [Continue with steps] | [Data] | [Result] | [Actual] | [Status] |
 
-#### 8.2 Alternative Flows
+#### 8.3 Alternative Flows
 **Alternative Flow 1: [Scenario Name]**
 | Step | Action | Input Data | Expected Result |
 |------|--------|------------|-----------------|

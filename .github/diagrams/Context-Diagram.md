@@ -19,15 +19,15 @@ Brief description of the system's purpose and main functionality.
 
 ### 3. Mermaid Diagram
 ```mermaid
-C4Context
-    title System Context Diagram for [System Name]
+flowchart LR
+    User[User<br/>Primary system user]
+    Admin[Administrator<br/>System administrator]
     
-    Person(user, "User", "Primary system user")
-    Person(admin, "Administrator", "System administrator")
+    subgraph SystemBoundary[System Name]
+        System[System Name<br/>Core system functionality]
+    end
     
-    System(system, "[System Name]", "Core system functionality")
-    
-    System_Ext(external1, "External System 1", "Description of external system")
+    External1[External System 1<br/>Description of external system]
     System_Ext(external2, "External System 2", "Description of external system")
     
     Rel(user, system, "Uses", "HTTPS")

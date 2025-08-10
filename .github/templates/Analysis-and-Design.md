@@ -100,6 +100,55 @@ flowchart TD
 
 ### 6. High-Level Architecture Overview
 
+#### 6.0 Architecture Overview
+```mermaid
+flowchart TB
+    subgraph External[External Systems]
+        Users[Users/Clients]
+        ThirdParty[Third-party APIs]
+    end
+    
+    subgraph Presentation[Presentation Layer]
+        WebUI[Web Interface]
+        MobileApp[Mobile App]
+        API_GW[API Gateway]
+    end
+    
+    subgraph Application[Application Layer]
+        AuthService[Authentication Service]
+        BusinessLogic[Business Logic Services]
+        IntegrationService[Integration Services]
+    end
+    
+    subgraph Data[Data Layer]
+        PrimaryDB[(Primary Database)]
+        Cache[(Cache Layer)]
+        FileStorage[(File Storage)]
+    end
+    
+    subgraph Infrastructure[Infrastructure Layer]
+        LoadBalancer[Load Balancer]
+        Monitoring[Monitoring & Logging]
+        Backup[Backup & Recovery]
+    end
+    
+    Users --> LoadBalancer
+    LoadBalancer --> WebUI
+    LoadBalancer --> MobileApp
+    WebUI --> API_GW
+    MobileApp --> API_GW
+    API_GW --> AuthService
+    API_GW --> BusinessLogic
+    BusinessLogic --> IntegrationService
+    IntegrationService --> ThirdParty
+    BusinessLogic --> PrimaryDB
+    BusinessLogic --> Cache
+    BusinessLogic --> FileStorage
+    
+    Infrastructure -.-> Application
+    Infrastructure -.-> Data
+```
+
 #### 6.1 Architecture Principles
 | Principle | Description | Rationale | Impact |
 |-----------|-------------|-----------|--------|
@@ -127,51 +176,54 @@ flowchart TD
 
 #### 7.1 Context Diagram (C4 Level 1)
 ```mermaid
-C4Context
-    title System Context Diagram
+flowchart LR
+    User[End User<br/>Uses the system]
     
-    Person(user, "End User", "Uses the system")
-    System(system, "Target System", "The system being designed")
-    System_Ext(external, "External System", "External dependency")
+    subgraph SystemBoundary[Target System]
+        System[Target System<br/>The system being designed]
+    end
     
-    Rel(user, system, "Uses")
-    Rel(system, external, "Integrates with")
+    External[External System<br/>External dependency]
+    
+    User -->|Uses| System
+    System -->|Integrates with| External
 ```
 
 **Description**: [Explain the context and external dependencies]
 
 #### 7.2 Container Diagram (C4 Level 2)
 ```mermaid
-C4Container
-    title Container Diagram
+flowchart LR
+    User[User]
     
-    Person(user, "User")
-    Container(web, "Web Application", "React", "User interface")
-    Container(api, "API Gateway", "Node.js", "API management")
-    Container(service, "Business Service", "Java", "Business logic")
-    ContainerDb(db, "Database", "PostgreSQL", "Data storage")
+    subgraph SystemBoundary[System Boundary]
+        Web[Web Application<br/>React<br/>User interface]
+        API[API Gateway<br/>Node.js<br/>API management]
+        Service[Business Service<br/>Java<br/>Business logic]
+        DB[(Database<br/>PostgreSQL<br/>Data storage)]
+    end
     
-    Rel(user, web, "Uses", "HTTPS")
-    Rel(web, api, "Calls", "REST/JSON")
-    Rel(api, service, "Calls", "gRPC")
-    Rel(service, db, "Reads/Writes", "SQL")
+    User -->|HTTPS| Web
+    Web -->|REST/JSON| API
+    API -->|gRPC| Service
+    Service -->|SQL| DB
 ```
 
 **Description**: [Explain the high-level containers and their responsibilities]
 
 #### 7.3 Component Diagram (C4 Level 3)
 ```mermaid
-C4Component
-    title Component Diagram - Business Service
+flowchart LR
+    subgraph BusinessService[Business Service]
+        Controller[API Controller<br/>REST endpoints]
+        Service[Business Service<br/>Business logic]
+        Repository[Data Repository<br/>Data access]
+        Security[Security Service<br/>Authentication/Authorization]
+    end
     
-    Component(controller, "API Controller", "REST endpoints")
-    Component(service, "Business Service", "Business logic")
-    Component(repository, "Data Repository", "Data access")
-    Component(security, "Security Service", "Authentication/Authorization")
-    
-    Rel(controller, security, "Validates")
-    Rel(controller, service, "Calls")
-    Rel(service, repository, "Uses")
+    Controller --> Security
+    Controller --> Service
+    Service --> Repository
 ```
 
 **Description**: [Explain the internal components and their interactions]
@@ -203,8 +255,8 @@ classDiagram
         +updateStock()
     }
     
-    User ||--o{ Order : places
-    Order ||--o{ Product : contains
+    User --> Order : places
+    Order --> Product : contains
 ```
 
 **Description**: [Explain the key domain entities and their relationships]
@@ -377,6 +429,25 @@ stateDiagram-v2
 ### 10. Quality Assurance Strategy
 
 #### 10.1 Testing Strategy
+
+**Testing Pyramid**:
+```mermaid
+flowchart TB
+    subgraph TestPyramid[Testing Strategy Pyramid]
+        UI[UI/E2E Tests<br/>Selenium, Cypress<br/>High Cost, Slow]
+        Integration[Integration Tests<br/>API Testing, Service Tests<br/>Medium Cost, Medium Speed]
+        Unit[Unit Tests<br/>Jest, JUnit, PyTest<br/>Low Cost, Fast]
+    end
+    
+    UI --- Integration
+    Integration --- Unit
+    
+    style UI fill:#ff6b6b
+    style Integration fill:#ffd93d
+    style Unit fill:#6bcf7f
+```
+
+**Test Coverage Details**:
 | Test Type | Coverage | Tools | Responsibility | Acceptance Criteria |
 |-----------|----------|-------|----------------|-------------------|
 | Unit Tests | >80% code coverage | Jest, JUnit | Developers | All tests pass, coverage target met |
@@ -401,6 +472,30 @@ stateDiagram-v2
 **Branching Strategy**: [GitFlow/GitHub Flow]  
 
 #### 11.2 Implementation Phases
+
+**Phase Timeline**:
+```mermaid
+gantt
+    title Implementation Timeline
+    dateFormat  YYYY-MM-DD
+    section Phase 1
+    Core Infrastructure    :p1, 2024-01-01, 4w
+    Database Setup         :db, 2024-01-01, 2w
+    API Framework          :api, after db, 2w
+    section Phase 2
+    Business Logic         :p2, after p1, 6w
+    User Management        :users, after p1, 3w
+    Order Processing       :orders, after users, 3w
+    section Phase 3
+    UI & Integration       :p3, after p2, 4w
+    Frontend Development   :frontend, after p2, 3w
+    External APIs          :ext, after frontend, 1w
+    section Phase 4
+    Testing & Deployment   :p4, after p3, 2w
+    Production Deployment  :prod, after p3, 2w
+```
+
+**Phase Details**:
 | Phase | Duration | Scope | Key Deliverables | Success Criteria |
 |-------|----------|-------|------------------|------------------|
 | Phase 1 | 4 weeks | Core infrastructure | Database, API framework | Basic CRUD operations working |
@@ -423,6 +518,42 @@ stateDiagram-v2
 **Infrastructure**: [Cloud provider, on-premises, hybrid]  
 **Deployment Tools**: [CI/CD pipeline tools]  
 **Monitoring**: [Application and infrastructure monitoring]  
+
+**Deployment Pipeline**:
+```mermaid
+flowchart LR
+    subgraph Developer[Developer Workflow]
+        Dev[Developer] --> Git[Git Repository]
+    end
+    
+    subgraph Pipeline[CI/CD Pipeline]
+        Git --> Build[Build & Test]
+        Build --> Deploy[Deploy to Staging]
+        Deploy --> Test[Integration Tests]
+        Test --> Approve[Manual Approval]
+        Approve --> Prod[Deploy to Production]
+    end
+    
+    subgraph Environments[Environment Tiers]
+        Dev_Env[Development]
+        Stage_Env[Staging] 
+        Prod_Env[Production]
+    end
+    
+    Build --> Dev_Env
+    Deploy --> Stage_Env
+    Prod --> Prod_Env
+    
+    subgraph Monitoring[Monitoring & Alerting]
+        Logs[Centralized Logging]
+        Metrics[Application Metrics]
+        Alerts[Alert Manager]
+    end
+    
+    Prod_Env --> Logs
+    Prod_Env --> Metrics
+    Metrics --> Alerts
+```
 
 #### 12.2 Operational Requirements
 | Requirement | Specification | Implementation | Monitoring |
