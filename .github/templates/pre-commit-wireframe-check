@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+#
+# Git pre-commit hook for wireframe validation
+# Place this file in .git/hooks/pre-commit and make it executable
+#
+
+set -e
+
+echo "🔍 Checking wireframes for alignment issues..."
+
+# Find the wireframe tools script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+WIREFRAME_TOOLS="$REPO_ROOT/.github/templates/wireframe_tools.py"
+
+if [[ ! -f "$WIREFRAME_TOOLS" ]]; then
+    echo "❌ Wireframe tools not found at $WIREFRAME_TOOLS"
+    echo "Please ensure wireframe_tools.py is available in .github/templates/"
+    exit 1
+fi
+
+# Get list of staged files that are markdown
+STAGED_MD_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.md$' || true)
+
+if [[ -z "$STAGED_MD_FILES" ]]; then
+    echo "✅ No markdown files staged for commit"
+    exit 0
+fi
+
+# Check each staged markdown file for wireframes
+VALIDATION_FAILED=false
+FILES_WITH_WIREFRAMES=()
+
+for file in $STAGED_MD_FILES; do
+    if [[ -f "$file" ]]; then
+        # Check if file contains wireframes
+        if python3 "$WIREFRAME_TOOLS" validate "$file" >/dev/null 2>&1; then
+            echo "✅ $file: Wireframes valid"
+            FILES_WITH_WIREFRAMES+=("$file")
+        else
+            echo "❌ $file: Wireframe alignment issues detected"
+            python3 "$WIREFRAME_TOOLS" validate "$file" --verbose
+            VALIDATION_FAILED=true
+            FILES_WITH_WIREFRAMES+=("$file")
+        fi
+    fi
+done
+
+if [[ ${#FILES_WITH_WIREFRAMES[@]} -eq 0 ]]; then
+    echo "✅ No wireframes found in staged files"
+    exit 0
+fi
+
+if [[ "$VALIDATION_FAILED" = true ]]; then
+    echo ""
+    echo "🚨 Wireframe validation failed!"
+    echo ""
+    echo "To fix wireframe alignment issues automatically:"
+    echo "  python3 $WIREFRAME_TOOLS fix ${FILES_WITH_WIREFRAMES[*]}"
+    echo ""
+    echo "Or to skip this check (not recommended):"
+    echo "  git commit --no-verify"
+    echo ""
+    exit 1
+fi
+
+echo "✅ All wireframes properly aligned!"
+exit 0

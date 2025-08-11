@@ -1,7 +1,23 @@
-# Multi-Agent Prompt: Test (MCP-Enhanced)
+# Multi-Agent Prompt: Test (MCP-Enhanced) - SEQUENTIAL EXECUTION PROTOCOL
 
 ## Purpose
-Coordinate multiple agents to execute comprehensive functional testing since unit and system tests are handled during implementation. Focus on end-to-end validation, user experience, and acceptance testing. This prompt leverages Model Context Protocol (MCP) servers for enhanced test automation, pattern reuse, and quality validation.
+Coordinate multiple agents to execute comprehensive functional testing since unit and system tests are handled during implementation using strict sequential execution to prevent file conflicts. Focus on end-to-end validation, user experience, and acceptance testing. This prompt leverages Model Context Protocol (MCP) servers for enhanced test automation, pattern reuse, and quality validation.
+
+### CRITICAL: SEQUENTIAL AGENT EXECUTION
+**To prevent file conflicts, agents MUST execute in strict sequence:**
+1. **System-Tester** → End-to-end testing strategy → Signal completion
+2. **Automated-Tester** → Test automation framework → Signal completion
+3. **Business-Analyst** → User acceptance testing → Signal completion
+4. **Security-Reviewer** → Security testing validation → Signal completion
+5. **System-Analyst** → Performance and load testing → Signal completion
+6. **Project-Coordinator** → Final test synthesis → Signal completion
+
+**File Creation Protocol:**
+- Each agent MUST complete ALL file creation before next agent begins
+- Use unique file names per agent to prevent conflicts
+- Include completion signaling: "**[Agent-Name] Testing Complete**"
+- Wait for completion signal before next agent starts
+- PC creates shared/summary files ONLY after all agents complete
 
 ## MCP SERVER INTEGRATION
 **CRITICAL**: This prompt MUST utilize the following MCP servers for enhanced testing capabilities:
@@ -61,28 +77,40 @@ During testing, you MUST:
 - **Security-Reviewer** - Security testing validation
 - **System-Analyst (SA)** - Technical testing guidance
 
-## Multi-Agent Workflow
+## Multi-Agent Workflow - SEQUENTIAL EXECUTION
 
-### Phase 1: Test Planning (AT Lead)
-**Automated-Tester Tasks:**
-- Create comprehensive test strategy for functional testing
-- Design user acceptance test scenarios
-- Create requirement traceability matrix
-- Plan cross-platform and cross-browser testing
-- Define test data management strategy
+### Phase 1: End-to-End Testing Strategy (System-Tester Lead) - SEQUENTIAL EXECUTION
 
-**Collaboration Points:**
-- BA validates business requirement coverage
-- ST provides system testing context
-- PC coordinates test environment setup
+**Agent 1: System-Tester (ST) - FIRST TESTER**
+**System-Tester Tasks:**
+- Create comprehensive functional testing strategy
+- Design system integration test scenarios
+- Plan end-to-end workflow testing
+- Define test environment requirements
+- Establish performance testing baseline
 
-### Phase 2: Functional Test Design (AT Lead)
+**File Creation for ST:**
+1. Create `./generated_doc/testing/test_strategy.md` → Comprehensive testing approach → Wait for completion
+2. Create `./generated_doc/testing/system_integration_plan.md` → Integration testing → Wait for completion
+3. Create `./generated_doc/testing/performance_baseline.md` → Performance requirements → Wait for completion
+4. Signal: "**System-Tester Testing Complete - Ready for Automated-Tester**"
+
+### Phase 2: Test Automation Framework (Automated-Tester Lead) - SEQUENTIAL EXECUTION
+
+**Agent 2: Automated-Tester (AT) - SECOND TESTER**
+**Wait for Signal:** "System-Tester Testing Complete"
 **Automated-Tester Tasks:**
 - Create Robot Framework test scripts
 - Develop Cypress end-to-end test suites
-- Design user journey test scenarios
-- Create accessibility testing procedures
+- Design test automation infrastructure
+- Create cross-platform testing approach
 - Implement visual regression testing
+
+**File Creation for AT:**
+1. Create `./generated_doc/testing/automation_scripts.md` → Test automation framework → Wait for completion
+2. Create `./generated_doc/testing/cross_platform_plan.md` → Multi-platform testing → Wait for completion
+3. Create `./generated_doc/testing/regression_testing_suite.md` → Regression validation → Wait for completion
+4. Signal: "**Automated-Tester Testing Complete - Ready for Business-Analyst**"
 
 **Test Categories:**
 - **User Interface Testing**: Form validation, navigation, responsiveness
@@ -91,13 +119,22 @@ During testing, you MUST:
 - **Integration Testing**: External system interactions
 - **API Testing**: RESTful services and endpoints
 
-### Phase 3: User Experience Validation (BA Lead)
+### Phase 3: User Acceptance Testing (Business-Analyst Lead) - SEQUENTIAL EXECUTION
+
+**Agent 3: Business-Analyst (BA) - THIRD TESTER**
+**Wait for Signal:** "Automated-Tester Testing Complete"
 **Business-Analyst Tasks:**
 - Validate user story acceptance criteria
 - Conduct usability testing scenarios
 - Verify business rule implementations
 - Test user workflow completeness
 - Validate data accuracy and consistency
+
+**File Creation for BA:**
+1. Create `./generated_doc/testing/test_scenarios.md` → User acceptance scenarios → Wait for completion
+2. Create `./generated_doc/testing/user_experience_validation.md` → UX testing results → Wait for completion
+3. Create `./generated_doc/testing/business_rules_validation.md` → Business logic testing → Wait for completion
+4. Signal: "**Business-Analyst Testing Complete - Ready for Security-Reviewer**"
 
 **User Experience Focus:**
 - User journey completeness
@@ -106,21 +143,57 @@ During testing, you MUST:
 - Error message clarity
 - Help and documentation adequacy
 
-### Phase 4: System Validation (ST Support)
-**System-Tester Tasks:**
-- Validate system performance under load
-- Verify error handling and recovery
-- Test system boundaries and limits
-- Confirm monitoring and logging
-- Validate backup and recovery procedures
+### Phase 4: Security Testing Validation (Security-Reviewer Lead) - SEQUENTIAL EXECUTION
 
-### Phase 5: Security Testing Validation (Security-Reviewer Support)
-**Security Testing Focus:**
-- Authentication and authorization flows
-- Input validation and sanitization
-- Session management security
-- Data encryption verification
-- OWASP Top 10 vulnerability checks
+**Agent 4: Security-Reviewer (SR) - FOURTH TESTER**
+**Wait for Signal:** "Business-Analyst Testing Complete"
+**Security-Reviewer Tasks:**
+- Validate authentication and authorization flows
+- Test input validation and sanitization
+- Verify session management security
+- Confirm data encryption implementation
+- Conduct OWASP Top 10 vulnerability validation
+
+**File Creation for SR:**
+1. Create `./generated_doc/testing/security_testing_results.md` → Security validation → Wait for completion
+2. Create `./generated_doc/testing/vulnerability_assessment.md` → OWASP Top 10 testing → Wait for completion
+3. Create `./generated_doc/testing/security_compliance_report.md` → Security compliance → Wait for completion
+4. Signal: "**Security-Reviewer Testing Complete - Ready for System-Analyst**"
+
+### Phase 5: Performance and Load Testing (System-Analyst Lead) - SEQUENTIAL EXECUTION
+
+**Agent 5: System-Analyst (SA) - FIFTH TESTER**
+**Wait for Signal:** "Security-Reviewer Testing Complete"
+**System-Analyst Tasks:**
+- Execute performance testing scenarios
+- Conduct load testing and stress testing
+- Validate system scalability limits
+- Test error handling and recovery
+- Verify monitoring and logging effectiveness
+
+**File Creation for SA:**
+1. Create `./generated_doc/testing/performance_test_plan.md` → Performance testing → Wait for completion
+2. Create `./generated_doc/testing/load_testing_results.md` → Load testing outcomes → Wait for completion
+3. Create `./generated_doc/testing/system_limits_validation.md` → Scalability testing → Wait for completion
+4. Signal: "**System-Analyst Testing Complete - Ready for Final Synthesis**"
+
+### Phase 6: Final Test Synthesis (Project-Coordinator Lead) - SEQUENTIAL EXECUTION
+
+**Agent 6: Project-Coordinator (PC) - FINAL SYNTHESIZER**
+**Wait for Signal:** "System-Analyst Testing Complete"
+**Project-Coordinator Tasks:**
+- Synthesize all testing results into comprehensive report
+- Create requirements traceability matrix
+- Generate deployment readiness assessment
+- Compile accessibility compliance checklist
+- Finalize test execution documentation
+
+**File Creation for PC:**
+1. Create `./generated_doc/testing/traceability_matrix.md` → Requirements mapping → Wait for completion
+2. Create `./generated_doc/testing/test_execution_report.md` → Comprehensive results → Wait for completion
+3. Create `./generated_doc/testing/accessibility_checklist.md` → Accessibility compliance → Wait for completion
+4. Create `./generated_doc/testing/deployment_readiness_assessment.md` → Final validation → Wait for completion
+5. Signal: "**Testing Phase Complete - All Deliverables Ready**"
 
 ## Expected Deliverables
 

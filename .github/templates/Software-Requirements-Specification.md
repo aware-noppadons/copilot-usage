@@ -111,12 +111,19 @@ flowchart TD
 
 #### 5.4 Business Context Diagram
 ```mermaid
-C4Context
-    title Business Context Diagram
+flowchart LR
+    EndUser[End User<br/>Primary system user]
+    Manager[Manager<br/>Approval authority]
+    Admin[Administrator<br/>System management]
     
-    Person(endUser, "End User", "Primary system user")
-    Person(manager, "Manager", "Approval authority")
-    Person(admin, "Administrator", "System management")
+    subgraph SystemBoundary[Target System]
+        System[Target System]
+    end
+    
+    EndUser --> System
+    Manager --> System
+    Admin --> System
+```
     
     System(targetSystem, "Target System", "The system being specified")
     

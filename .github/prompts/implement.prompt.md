@@ -1,7 +1,23 @@
-# Multi-Agent Prompt: Implement (MCP-Enhanced)
+# Multi-Agent Prompt: Implement (MCP-Enhanced) - SEQUENTIAL EXECUTION PROTOCOL
 
 ## Purpose
-Coordinate multiple agents to implement source code and comprehensive test scripts based on analysis phase outputs. Ensure all code passes unit tests and system tests before completion. This prompt leverages Model Context Protocol (MCP) servers for enhanced code generation, pattern reuse, and quality assurance.
+Coordinate multiple agents to implement source code and comprehensive test scripts based on analysis phase outputs using strict sequential execution to prevent file conflicts. Ensure all code passes unit tests and system tests before completion. This prompt leverages Model Context Protocol (MCP) servers for enhanced code generation, pattern reuse, and quality assurance.
+
+### CRITICAL: SEQUENTIAL AGENT EXECUTION
+**To prevent file conflicts, agents MUST execute in strict sequence:**
+1. **Architect** → Design architecture and interfaces → Signal completion
+2. **System-Analyst** → Create detailed implementation specs → Signal completion  
+3. **Code-Reviewer** → Establish coding standards → Signal completion
+4. **Automated-Tester** → Design test framework → Signal completion
+5. **System-Tester** → Plan integration testing → Signal completion
+6. **Project-Coordinator** → Finalize documentation → Signal completion
+
+**File Creation Protocol:**
+- Each agent MUST complete ALL file creation before next agent begins
+- Use unique file names per agent to prevent conflicts
+- Include completion signaling: "**[Agent-Name] Phase Complete**"
+- Wait for completion signal before next agent starts
+- PC creates shared/summary files ONLY after all agents complete
 
 ## MCP SERVER INTEGRATION
 **CRITICAL**: This prompt MUST utilize the following MCP servers for enhanced implementation capabilities:
@@ -62,46 +78,107 @@ During implementation, you MUST:
 
 ## Multi-Agent Workflow
 
-### Phase 1: Implementation Planning (SA Lead)
+### Phase 1: Architecture Design (Architect Lead) - SEQUENTIAL EXECUTION
+
+**Agent 1: Architect (AR) - FIRST PHASE**
+**Architect Tasks:**
+- Design overall system architecture and components
+- Define interfaces and API contracts
+- Establish design patterns and frameworks
+- Create technical architecture documentation
+- Define deployment and infrastructure requirements
+
+**File Creation for AR:**
+1. Create `./generated_doc/implementation/system_architecture.md` → Wait for completion
+2. Create `./generated_doc/implementation/api_contracts.md` → Wait for completion
+3. Create `./generated_doc/implementation/design_patterns.md` → Wait for completion
+4. Signal: "**Architect Phase Complete - Ready for System-Analyst**"
+
+### Phase 2: Implementation Planning (System-Analyst Lead) - SEQUENTIAL EXECUTION
+
+**Agent 2: System-Analyst (SA) - SECOND PHASE**  
+**Wait for Signal:** "Architect Phase Complete"
 **System-Analyst Tasks:**
-- Break down design specifications into implementation tasks
+- Break down architectural design into implementation tasks
 - Create development task sequence and dependencies
-- Define coding standards and conventions
-- Establish implementation milestones
-- Create API contracts and interface definitions
+- Define detailed technical specifications
+- Establish implementation milestones and timelines
+- Create component interaction specifications
 
-**Collaboration Points:**
-- PC coordinates task scheduling and resource allocation
-- ST defines testing requirements for each component
-- Code-Reviewer establishes quality criteria
+**File Creation for SA:**
+1. Create `./generated_doc/implementation/implementation_plan.md` → Wait for completion
+2. Create `./generated_doc/implementation/technical_specifications.md` → Wait for completion
+3. Create `./generated_doc/implementation/development_milestones.md` → Wait for completion
+4. Signal: "**System-Analyst Phase Complete - Ready for Code-Reviewer**"
 
-### Phase 2: Code Development (SA Lead)
-**System-Analyst Tasks:**
-- Implement core business logic and algorithms
-- Create data access layers and repositories
-- Implement API endpoints and interfaces
-- Create configuration and deployment scripts
-- Document code and APIs
+### Phase 3: Coding Standards and Quality Framework (Code-Reviewer Lead) - SEQUENTIAL EXECUTION
 
-**Implementation Standards:**
-- **Golang**: Follow effective Go practices, use proper error handling
-- **JavaScript/TypeScript**: Use ES6+ features, proper async/await patterns
-- **Python**: Follow PEP 8, use type hints, proper exception handling
-- **Java**: Follow Oracle coding conventions, use appropriate design patterns
-- **PHP**: Follow PSR standards, use proper OOP principles
-- **Ruby**: Follow Ruby style guide, use proper gem management
+**Agent 3: Code-Reviewer (CR) - THIRD PHASE**
+**Wait for Signal:** "System-Analyst Phase Complete"
+**Code-Reviewer Tasks:**
+- Establish coding standards and conventions
+- Define code quality criteria and guidelines
+- Create code review checklists and processes
+- Establish static analysis and linting rules
+- Define documentation standards
 
-### Phase 3: Unit Testing (ST Lead)
+**File Creation for CR:**
+1. Create `./generated_doc/implementation/coding_standards.md` → Wait for completion
+2. Create `./generated_doc/implementation/code_review_checklist.md` → Wait for completion
+3. Create `./generated_doc/implementation/quality_framework.md` → Wait for completion
+4. Signal: "**Code-Reviewer Phase Complete - Ready for Automated-Tester**"
+
+### Phase 4: Test Framework Design (Automated-Tester Lead) - SEQUENTIAL EXECUTION
+
+**Agent 4: Automated-Tester (AT) - FOURTH PHASE**
+**Wait for Signal:** "Code-Reviewer Phase Complete"
+**Automated-Tester Tasks:**
+- Design comprehensive unit test framework
+- Create test automation strategies and tools
+- Establish test data management approaches
+- Define code coverage requirements and metrics
+- Create testing pipeline configurations
+
+**File Creation for AT:**
+1. Create `./generated_doc/implementation/unit_test_strategy.md` → Wait for completion
+2. Create `./generated_doc/implementation/test_automation_framework.md` → Wait for completion
+3. Create `./generated_doc/implementation/test_coverage_requirements.md` → Wait for completion
+4. Signal: "**Automated-Tester Phase Complete - Ready for System-Tester**"
+
+### Phase 5: Integration Testing Strategy (System-Tester Lead) - SEQUENTIAL EXECUTION
+
+**Agent 5: System-Tester (ST) - FIFTH PHASE**
+**Wait for Signal:** "Automated-Tester Phase Complete"
 **System-Tester Tasks:**
-- Create comprehensive unit test suites
-- Implement integration tests for component interactions
-- Create performance and load tests
-- Establish test data management
-- Create test automation pipelines
+- Design integration and system testing approach
+- Create end-to-end testing scenarios
+- Establish performance and load testing strategy
+- Define acceptance testing criteria
+- Create deployment testing procedures
 
-**Testing Coverage Requirements:**
-- Minimum 80% code coverage for unit tests
-- 100% coverage for critical business logic
+**File Creation for ST:**
+1. Create `./generated_doc/implementation/integration_test_plan.md` → Wait for completion
+2. Create `./generated_doc/implementation/system_test_strategy.md` → Wait for completion
+3. Create `./generated_doc/implementation/performance_test_plan.md` → Wait for completion
+4. Signal: "**System-Tester Phase Complete - Ready for Project-Coordinator**"
+
+### Phase 6: Final Documentation and Coordination (Project-Coordinator Lead) - SEQUENTIAL EXECUTION
+
+**Agent 6: Project-Coordinator (PC) - FINAL PHASE**
+**Wait for Signal:** "System-Tester Phase Complete"
+**Project-Coordinator Tasks:**
+- Consolidate all implementation documentation
+- Create comprehensive deployment guide
+- Establish project timeline and resource allocation
+- Create stakeholder communication plan
+- Finalize technical documentation package
+
+**File Creation for PC:**
+1. Create `./generated_doc/implementation/deployment_guide.md` → Wait for completion
+2. Create `./generated_doc/implementation/project_timeline.md` → Wait for completion
+3. Create `./generated_doc/implementation/technical_documentation.md` → Wait for completion
+4. Create `./generated_doc/implementation/implementation_summary.md` → Wait for completion
+5. Signal: "**Implementation Planning Complete - Ready for Development**"
 - Integration tests for all external dependencies
 - Performance benchmarks for key operations
 

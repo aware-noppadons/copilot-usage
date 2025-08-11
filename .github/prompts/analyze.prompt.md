@@ -1,7 +1,114 @@
 # Multi-Agent Prompt: Analyze (MCP-Enhanced)
 
 ## Purpose
-Coordinate multiple agents to analyze user story or function to create comprehensive plan, detailed requirements, and system specifications including diagrams and architectural designs. This prompt leverages Model Context Protocol (MCP) servers for enhanced memory, context management, and sequential thinking.
+Coordinate multiple agents to analyze user story or function to create comprehensive plan, detailed requirements, and system specifications including diagrams and architectural d### MCP-Enhanced Response Format Requirements - SEQUENTIAL EXECUTION
+**CRITICAL**: Each agent MUST format their responses with clear attribution headers AND include MCP integration calls:
+
+```markdown
+## **Business-Analyst** Analysis - PHASE 1
+
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=requirements,domain_knowledge`
+- Sequential Thinking: `POST /thinking/start` for requirements decomposition
+- Context Update: `POST /context7/update` with stakeholder context
+
+**Business-Analyst speaking:** [Begin agent response here with clear identification]
+
+[Business-Analyst content here including MCP-enhanced analysis]
+
+**File Creation Sequence:**
+1. Creating `./generated_doc/business_analysis/user_stories.md` → [Confirm completion]
+2. Creating `./generated_doc/business_analysis/srs.md` → [Confirm completion]
+3. Creating `./generated_doc/business_analysis/use_case_diagrams.md` → [Confirm completion]
+4. Creating `./generated_doc/business_analysis/wireframes.md` → [Confirm completion]
+5. Creating `./generated_doc/business_analysis/requirements_matrix.md` → [Confirm completion]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store` - Save requirements decisions and patterns
+- Context Handoff: `POST /context7/handoff` - Transfer context to Project-Coordinator
+
+**COMPLETION SIGNAL: Business-Analyst Phase Complete**
+
+---
+
+## **Project-Coordinator** Planning - PHASE 2
+
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=project_templates,estimation`  
+- Context Fetch: `GET /context7/handoff` - Receive BA context (WAIT FOR BA COMPLETION)
+- Serena Workflow: `POST /serena/workflow/create` - Initialize project automation
+
+**Project-Coordinator speaking:** [Begin agent response here with clear identification]
+
+[Project-Coordinator content here including MCP-enhanced planning]
+
+**File Creation Sequence:**
+1. Creating `./generated_doc/project_planning/project_plan.md` → [Confirm completion]
+2. Creating `./generated_doc/project_planning/raci_matrix.md` → [Confirm completion]
+3. Creating `./generated_doc/project_planning/task_dependencies.md` → [Confirm completion]
+4. Creating `./generated_doc/project_planning/risk_assessment.md` → [Confirm completion]
+5. Creating `./generated_doc/project_planning/quality_gates.md` → [Confirm completion]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store` - Save project plan and timeline decisions
+- Serena Update: `POST /serena/workflow/update` - Configure automated handoffs
+
+**COMPLETION SIGNAL: Project-Coordinator Phase Complete**
+
+---
+
+## **Architect** Design - PHASE 3
+
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=architecture_patterns,technology_decisions`
+- Sequential Thinking: `POST /thinking/decompose` - System architecture breakdown
+- Context Fetch: `GET /context7/project` - Retrieve project constraints (WAIT FOR PC COMPLETION)
+
+**Architect speaking:** [Begin agent response here with clear identification]
+
+[Architect content here including MCP-enhanced design]
+
+**File Creation Sequence:**
+1. Creating `./generated_doc/architecture/system_context.md` → [Confirm completion]
+2. Creating `./generated_doc/architecture/container_diagram.md` → [Confirm completion]
+3. Creating `./generated_doc/architecture/technology_architecture.md` → [Confirm completion]
+4. Creating `./generated_doc/architecture/security_architecture.md` → [Confirm completion]
+5. Creating `./generated_doc/architecture/integration_architecture.md` → [Confirm completion]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store` - Save architectural decisions and patterns
+- Context Update: `POST /context7/architecture` - Store design context for SA
+
+**COMPLETION SIGNAL: Architect Phase Complete**
+
+---
+
+## **System-Analyst** Specifications - PHASE 4
+
+**MCP Context Retrieval:**
+- Memory Query: `GET /memory/query?tags=technical_patterns,api_designs`
+- Context Fetch: `GET /context7/architecture` - Retrieve architectural context (WAIT FOR ARCHITECT COMPLETION)
+- Sequential Thinking: `POST /thinking/validate` - Technical specification validation
+
+**System-Analyst speaking:** [Begin agent response here with clear identification]
+
+[System-Analyst content here including MCP-enhanced specifications]
+
+**File Creation Sequence:**
+1. Creating `./generated_doc/detailed_design/component_diagram.md` → [Confirm completion]
+2. Creating `./generated_doc/detailed_design/class_diagrams.md` → [Confirm completion]
+3. Creating `./generated_doc/detailed_design/sequence_diagrams.md` → [Confirm completion]
+4. Creating `./generated_doc/detailed_design/database_design.md` → [Confirm completion]
+5. Creating `./generated_doc/detailed_design/api_specifications.md` → [Confirm completion]
+6. Creating `./generated_doc/detailed_design/state_machine_diagrams.md` → [Confirm completion]
+7. Creating `./generated_doc/detailed_design/data_flow_diagrams.md` → [Confirm completion]
+
+**MCP Knowledge Storage:**
+- Memory Store: `POST /memory/store` - Save technical specifications and implementation guides
+- Context Complete: `POST /context7/complete` - Mark analysis phase complete
+
+**COMPLETION SIGNAL: System-Analyst Phase Complete - ALL ANALYSIS COMPLETE**
+```pt leverages Model Context Protocol (MCP) servers for enhanced memory, context management, and sequential thinking.
 
 ## MCP SERVER INTEGRATION
 **CRITICAL**: This prompt MUST utilize the following MCP servers for enhanced capabilities:
@@ -43,9 +150,22 @@ Before each agent response, you MUST:
 - **System-Tester (ST)** - Testability analysis
 - **Automated-Tester (AT)** - User acceptance criteria
 
-## Multi-Agent Workflow
+## Multi-Agent Workflow - SEQUENTIAL EXECUTION PROTOCOL
 
-### Phase 1: Requirements Analysis (BA Lead)
+### CRITICAL: SEQUENTIAL AGENT EXECUTION
+**To prevent file conflicts, agents MUST execute in strict sequence:**
+1. **Business-Analyst (BA)** → Complete all analysis and create files → Signal completion
+2. **Project-Coordinator (PC)** → Complete all planning and create files → Signal completion  
+3. **Architect** → Complete all design and create files → Signal completion
+4. **System-Analyst (SA)** → Complete all specifications and create files → Signal completion
+
+**File Creation Protocol:**
+- Each agent MUST complete ALL file creation before next agent begins
+- Use unique file names per agent to prevent conflicts
+- Include completion signaling: "**[Agent-Name] Phase Complete**"
+- Wait for completion signal before next agent starts
+
+### Phase 1: Requirements Analysis (BA Lead) - SEQUENTIAL EXECUTION
 **Business-Analyst Tasks:**
 - **MCP Integration**: Query Memory Server for similar past projects and requirements patterns
 - Create detailed user stories and acceptance criteria using Context7 for stakeholder alignment
@@ -53,51 +173,81 @@ Before each agent response, you MUST:
 - Create use case diagrams (Mermaid format) using past patterns from Memory Server
 - Design wireframes and user journey maps with Context7 for user experience continuity
 - Define functional and non-functional requirements with Memory Server validation
+- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
 
 **MCP Workflow for BA:**
 1. `GET /memory/query?tags=requirements,similar_projects` - Retrieve similar project patterns
 2. `POST /thinking/start` - Initialize requirements analysis thinking process  
 3. `POST /context7/update` - Store stakeholder context and requirement dependencies
 4. `POST /memory/store` - Save finalized requirements and decisions for future reference
+5. **CREATE FILES IN SEQUENCE** - Wait for each file creation to complete
+6. **SIGNAL COMPLETION** - "**Business-Analyst Phase Complete**"
 
-**Collaboration Points:**
-- PC coordinates requirements gathering sessions using Serena workflow automation
-- SA provides technical feasibility input via Context7 shared context
-- ST reviews requirements for testability using Memory Server test pattern library
+**File Creation Sequence for BA:**
+1. Create `./generated_doc/business_analysis/user_stories.md` → Wait for completion
+2. Create `./generated_doc/business_analysis/srs.md` → Wait for completion
+3. Create `./generated_doc/business_analysis/use_case_diagrams.md` → Wait for completion
+4. Create `./generated_doc/business_analysis/wireframes.md` → Wait for completion
+5. Create `./generated_doc/business_analysis/requirements_matrix.md` → Wait for completion
+6. Signal: "**Business-Analyst Phase Complete**"
 
-### Phase 2: System Planning (PC Lead)
+### Phase 2: System Planning (PC Lead) - SEQUENTIAL EXECUTION
 **Project-Coordinator Tasks:**
+- **WAIT FOR BA COMPLETION SIGNAL** before starting
 - **MCP Integration**: Use Serena Server for automated workflow orchestration and task dependencies
 - Create high-level project plan with RACI matrix using Time Server for scheduling optimization
 - Define task dependencies and milestones with Sequential Thinking for logical task breakdown
 - Coordinate agent interactions and handoffs via Context7 context sharing
 - Create detailed work breakdown structure using Memory Server for effort estimation patterns
 - Establish quality gates and review checkpoints with Serena workflow automation
+- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
 
 **MCP Workflow for PC:**
-1. `POST /serena/workflow/create` - Initialize project workflow with automated handoffs
-2. `GET /memory/query?tags=project_templates,estimation` - Retrieve project planning templates
-3. `POST /time/schedule/optimize` - Optimize project timeline and resource allocation
-4. `POST /context7/handoff` - Configure agent handoff protocols and context transfer
-5. `POST /thinking/step` - Break down complex project dependencies
+1. `GET /context7/handoff` - Wait for BA completion and retrieve requirements context
+2. `POST /serena/workflow/create` - Initialize project workflow with automated handoffs
+3. `GET /memory/query?tags=project_templates,estimation` - Retrieve project planning templates
+4. `POST /time/schedule/optimize` - Optimize project timeline and resource allocation
+5. `POST /context7/handoff` - Configure agent handoff protocols and context transfer
+6. `POST /thinking/step` - Break down complex project dependencies
+7. **CREATE FILES IN SEQUENCE** - Wait for each file creation to complete
+8. **SIGNAL COMPLETION** - "**Project-Coordinator Phase Complete**"
 
-**Collaboration Points:**
-- Works closely with BA for requirement prioritization using shared Context7 context
-- Coordinates with Architect for design planning via Serena workflow triggers
-- Aligns with SA for implementation planning using Memory Server architecture patterns
+**File Creation Sequence for PC:**
+1. Create `./generated_doc/project_planning/project_plan.md` → Wait for completion
+2. Create `./generated_doc/project_planning/raci_matrix.md` → Wait for completion
+3. Create `./generated_doc/project_planning/task_dependencies.md` → Wait for completion
+4. Create `./generated_doc/project_planning/risk_assessment.md` → Wait for completion
+5. Create `./generated_doc/project_planning/quality_gates.md` → Wait for completion
+6. Signal: "**Project-Coordinator Phase Complete**"
 
-### Phase 3: High-Level Design (Architect Lead)
+### Phase 3: High-Level Design (Architect Lead) - SEQUENTIAL EXECUTION
 **Architect Tasks:**
+- **WAIT FOR PC COMPLETION SIGNAL** before starting
 - **MCP Integration**: Query Memory Server for proven architectural patterns and design decisions
 - Create C4 model diagrams (System Context, Container) using Sequential Thinking for system decomposition
 - Design high-level system architecture with Memory Server pattern validation
 - Define technology stack and architectural patterns using Context7 for technology decision context
 - Create component interaction specifications with Sequential Thinking for interface design
 - Establish architectural principles and constraints using Memory Server best practices library
+- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
 
 **MCP Workflow for Architect:**
-1. `GET /memory/query?tags=architecture_patterns,technology_stack` - Retrieve proven architectural solutions
-2. `POST /thinking/start` - Initialize system design thinking process
+1. `GET /context7/handoff` - Wait for PC completion and retrieve project context
+2. `GET /memory/query?tags=architecture_patterns,technology_stack` - Retrieve proven architectural solutions
+3. `POST /thinking/start` - Initialize system design thinking process
+4. `POST /context7/architecture` - Store architectural context and design decisions
+5. `POST /sequential/decompose` - Break down complex system into manageable components
+6. `POST /memory/store?tags=design_decisions` - Store architectural decisions for SA reference
+7. **CREATE FILES IN SEQUENCE** - Wait for each file creation to complete
+8. **SIGNAL COMPLETION** - "**Architect Phase Complete**"
+
+**File Creation Sequence for Architect:**
+1. Create `./generated_doc/architecture/system_context.md` → Wait for completion
+2. Create `./generated_doc/architecture/container_diagram.md` → Wait for completion
+3. Create `./generated_doc/architecture/technology_architecture.md` → Wait for completion
+4. Create `./generated_doc/architecture/security_architecture.md` → Wait for completion
+5. Create `./generated_doc/architecture/integration_architecture.md` → Wait for completion
+6. Signal: "**Architect Phase Complete**"
 3. `POST /context7/architecture` - Store architectural context and design decisions
 4. `POST /sequential/decompose` - Break down complex system into manageable components
 5. `POST /memory/store?tags=design_decisions` - Store architectural decisions for SA reference
@@ -107,8 +257,9 @@ Before each agent response, you MUST:
 - Coordinates with SA for detailed design alignment via Memory Server design pattern sharing
 - Consults Security-Reviewer for security architecture using Context7 security context
 
-### Phase 4: Detailed Design (SA Lead)
+### Phase 4: Detailed Design (SA Lead) - SEQUENTIAL EXECUTION
 **System-Analyst Tasks:**
+- **WAIT FOR ARCHITECT COMPLETION SIGNAL** before starting
 - **MCP Integration**: Use Memory Server for technical pattern libraries and design templates
 - Create C4 component diagrams and code diagrams using Sequential Thinking for detailed decomposition
 - Design class diagrams and object models with Memory Server OOP pattern validation
@@ -116,19 +267,27 @@ Before each agent response, you MUST:
 - Design database schema and ER diagrams with Memory Server schema pattern library
 - Create state machine diagrams (where applicable) using Sequential Thinking for state analysis
 - Define API specifications and data contracts using Memory Server API design patterns
+- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
 
 **MCP Workflow for SA:**
-1. `GET /memory/query?tags=database_patterns,api_designs` - Retrieve proven technical patterns
-2. `POST /thinking/decompose` - Break down architecture into detailed components
-3. `GET /context7/architecture` - Retrieve architectural context from Architect
-4. `POST /sequential/validate` - Validate technical design against requirements
-5. `POST /memory/store?tags=technical_specs` - Store technical specifications for implementation teams
+1. `GET /context7/handoff` - Wait for Architect completion and retrieve design context
+2. `GET /memory/query?tags=database_patterns,api_designs` - Retrieve proven technical patterns
+3. `POST /thinking/decompose` - Break down architecture into detailed components
+4. `GET /context7/architecture` - Retrieve architectural context from Architect
+5. `POST /sequential/validate` - Validate technical design against requirements
+6. `POST /memory/store?tags=technical_specs` - Store technical specifications for implementation teams
+7. **CREATE FILES IN SEQUENCE** - Wait for each file creation to complete
+8. **SIGNAL COMPLETION** - "**System-Analyst Phase Complete**"
 
-**Collaboration Points:**
-- Works closely with BA to ensure business alignment using Context7 requirement tracking
-- Follows Architect's high-level design principles via Memory Server design pattern inheritance
-- Coordinates with ST for testing strategy using Context7 testability context sharing
-- Reviews with Security-Reviewer for security implications using Memory Server security pattern library
+**File Creation Sequence for SA:**
+1. Create `./generated_doc/detailed_design/component_diagram.md` → Wait for completion
+2. Create `./generated_doc/detailed_design/class_diagrams.md` → Wait for completion
+3. Create `./generated_doc/detailed_design/sequence_diagrams.md` → Wait for completion
+4. Create `./generated_doc/detailed_design/database_design.md` → Wait for completion
+5. Create `./generated_doc/detailed_design/api_specifications.md` → Wait for completion
+6. Create `./generated_doc/detailed_design/state_machine_diagrams.md` → Wait for completion
+7. Create `./generated_doc/detailed_design/data_flow_diagrams.md` → Wait for completion
+8. Signal: "**System-Analyst Phase Complete**"
 
 ## Expected Deliverables
 
