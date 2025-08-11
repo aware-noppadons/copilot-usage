@@ -4,14 +4,18 @@
 
 **Date:** August 10, 2025 (Updated)  
 **Issue:** Misaligned ASCII tables in wireframe documentation causing poor readability  
-**Files Fixed:**
-- `generated_doc/mvp_analysis/wireframes_mvp.md` - 2 tables fixed
-- `generated_doc/business_analysis/wireframes.md` - 1 table fixed (updated column widths and pagination)
+**Context:** This guideline addresses common ASCII table alignment issues found in documentation
+
+**Common issues addressed:**
+- Inconsistent column widths and spacing in wireframe tables
+- Misaligned table borders and separators
+- Improper padding in table cells causing readability problems
+- Variable width columns without proper justification
 - `.github/templates/User-Story.md` - Enhanced with proper table examples
 
 **Latest Updates:**
-- Fixed main data table column proportions to match actual UI layout
-- Improved pagination alignment and spacing
+- Standardized data table column proportions for UI layouts
+- Improved pagination alignment and spacing guidelines
 - Enhanced wireframe-specific guidelines with UI standards
 - Added realistic data examples and status icon consistency rules
 

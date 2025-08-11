@@ -4,12 +4,14 @@
 
 **Date:** August 10, 2025  
 **Issue:** Parse errors in Mermaid diagrams due to improper edge label syntax  
-**Files Fixed:**
-- `generated_doc/architecture/container_diagram.md`
-- `generated_doc/architecture/container_diagram_mvp.md`
-- `generated_doc/architecture/system_context.md`
-- `generated_doc/architecture/system_context_mvp.md`
-- `generated_doc/architecture/integration_architecture_mvp.md`
+**Context:** This guideline addresses common syntax issues found in architecture documentation
+
+**Common problematic patterns:**
+- Missing quotes in edge labels containing special characters
+- Inconsistent node naming conventions  
+- Improper handling of spaces in labels
+- Missing proper escaping for special characters
+- Complex labels without proper quoting
 
 ## Root Cause
 
