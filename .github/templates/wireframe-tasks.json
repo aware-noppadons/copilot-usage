@@ -1,0 +1,87 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Validate Wireframes",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.github/templates/wireframe_tools.py",
+                "validate",
+                "${file}"
+            ],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Validate wireframe alignment in current file"
+        },
+        {
+            "label": "Fix Wireframes",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.github/templates/wireframe_tools.py",
+                "fix",
+                "${file}"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Automatically fix wireframe alignment in current file"
+        },
+        {
+            "label": "Check All Wireframes",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/.github/templates/wireframe_tools.py",
+                "check-all"
+            ],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Find and validate all wireframes in the workspace"
+        },
+        {
+            "label": "Create Aligned Wireframe",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "-c",
+                "from sys import path; path.append('${workspaceFolder}/.github/templates'); from wireframe_tools import WireframeValidator; v = WireframeValidator(); content = input('Enter content lines (one per line, empty line to finish):\\n').split('\\n') if input() else []; width = int(input('Enter target width (60/80/100/120) or 0 for auto: ') or '0') or None; result = v.create_aligned_wireframe([line for line in content if line.strip()], width); print('\\n'.join(result))"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "new",
+                "showReuseMessage": false,
+                "clear": true
+            },
+            "problemMatcher": [],
+            "detail": "Interactive wireframe creation with proper alignment"
+        }
+    ]
+}

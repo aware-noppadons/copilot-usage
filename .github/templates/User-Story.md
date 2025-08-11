@@ -64,15 +64,15 @@ journey
 ```
 
 #### 5.3 Business Rules and Constraints
-| Rule ID | Business Rule | Impact | Validation Method |
-|---------|---------------|--------|-------------------|
-| BR-US-001 | [Specific business rule] | [How it affects the story] | [How to validate] |
-| BR-US-002 | [Another business rule] | [Impact description] | [Validation approach] |
+| Rule ID   | Business Rule           | Impact                     | Validation Method     |
+|-----------|-------------------------|----------------------------|-----------------------|
+| BR-US-001 | [Specific business rule]| [How it affects the story] | [How to validate]     |
+| BR-US-002 | [Another business rule] | [Impact description]       | [Validation approach] |
 
 #### 5.4 Integration Points
-| System/Feature | Integration Type | Data Exchanged | Dependency Level |
-|----------------|------------------|----------------|------------------|
-| [External System] | [API/Database/UI] | [Data description] | [Critical/Important/Nice-to-have] |
+| System/Feature   | Integration Type  | Data Exchanged      | Dependency Level            |
+|------------------|-------------------|---------------------|-----------------------------|
+| [External System]| [API/Database/UI] | [Data description]  | [Critical/Important/Nice-to-have]|
 
 ### 6. Acceptance Criteria
 Define clear, testable conditions that must be met for the story to be considered complete.
@@ -98,12 +98,12 @@ Define clear, testable conditions that must be met for the story to be considere
 **And** [system maintains stable state]  
 
 #### 6.2 Non-Functional Acceptance Criteria
-| Criterion | Requirement | Measurement | Acceptance Threshold |
-|-----------|-------------|-------------|---------------------|
-| Performance | Response time | Page load time | <3 seconds |
-| Usability | User experience | Task completion rate | >95% success |
-| Security | Data protection | Security scan | Zero high-risk issues |
-| Accessibility | WCAG compliance | Accessibility audit | AA level compliance |
+| Criterion     | Requirement      | Measurement          | Acceptance Threshold   |
+|---------------|------------------|----------------------|------------------------|
+| Performance   | Response time    | Page load time       | <3 seconds             |
+| Usability     | User experience  | Task completion rate | >95% success           |
+| Security      | Data protection  | Security scan        | Zero high-risk issues  |
+| Accessibility | WCAG compliance  | Accessibility audit  | AA level compliance    |
 
 #### 6.3 User Experience Criteria
 - Interface is intuitive and requires no training
@@ -149,41 +149,42 @@ Define clear, testable conditions that must be met for the story to be considere
 ### 8. Dependencies and Assumptions
 
 #### 8.1 Dependencies
-| Dependency | Type | Description | Impact if Not Met | Mitigation |
-|------------|------|-------------|-------------------|------------|
-| [Dependency name] | Technical/Business | [Description] | [Impact] | [Mitigation plan] |
+| Dependency       | Type               | Description   | Impact if Not Met | Mitigation        |
+|------------------|--------------------|---------------|-------------------|-------------------|
+| [Dependency name]| Technical/Business | [Description] | [Impact]          | [Mitigation plan] |
 
 #### 8.2 Assumptions
-| Assumption | Risk Level | Validation Method | Impact if Invalid |
-|------------|------------|-------------------|-------------------|
-| [Assumption description] | High/Medium/Low | [How to validate] | [What happens if wrong] |
+| Assumption               | Risk Level    | Validation Method | Impact if Invalid        |
+|--------------------------|---------------|-------------------|--------------------------|
+| [Assumption description] | High/Med/Low  | [How to validate] | [What happens if wrong]  |
 
 ### 9. Risk Assessment
 
 #### 9.1 Technical Risks
-| Risk | Probability | Impact | Mitigation Strategy | Contingency Plan |
-|------|-------------|--------|-------------------|------------------|
-| [Technical risk] | High/Medium/Low | High/Medium/Low | [How to prevent] | [What to do if occurs] |
+| Risk           | Probability | Impact  | Mitigation Strategy | Contingency Plan |
+|----------------|-------------|---------|---------------------|------------------|
+| [Technical risk]| High/Med/Low| H/M/L   | [How to prevent]    | [What to do if occurs]|
 
 #### 9.2 Business Risks
-| Risk | Probability | Impact | Mitigation Strategy | Contingency Plan |
-|------|-------------|--------|-------------------|------------------|
-| [Business risk] | High/Medium/Low | High/Medium/Low | [How to prevent] | [What to do if occurs] |
-
+| Risk           | Probability | Impact  | Mitigation Strategy | Contingency Plan |
+|----------------|-------------|---------|---------------------|------------------|
+| [Business risk]| High/Med/Low| H/M/L   | [How to prevent]    | [What to do if occurs]|
 ### 10. Testing Strategy
 
 #### 10.1 Test Scenarios
-| Test Type | Scenario | Expected Result | Priority |
-|-----------|----------|-----------------|----------|
-| Positive Test | [Normal usage scenario] | [Expected behavior] | High |
-| Negative Test | [Error condition] | [Error handling] | High |
+| Test Type      | Scenario               | Expected Result     | Priority |
+|----------------|------------------------|---------------------|----------|
+| Positive Test  | [Normal usage scenario]| [Expected behavior] | High     |
+| Negative Test  | [Error condition]      | [Error handling]    | High     |
+| Edge Case      | [Boundary condition]   | [System behavior]   | Medium   |
+| Integration    | [Cross-system interact]| [Integration works] | High     |
 | Edge Case | [Boundary condition] | [System behavior] | Medium |
 | Integration Test | [Cross-system interaction] | [Integration works] | High |
 
 #### 10.2 Test Data Requirements
-| Data Type | Description | Source | Refresh Frequency |
-|-----------|-------------|--------|-------------------|
-| [Data category] | [What data is needed] | [Where to get it] | [How often to update] |
+| Data Type       | Description           | Source            | Refresh Frequency    |
+|-----------------|-----------------------|-------------------|----------------------|
+| [Data category] | [What data is needed] | [Where to get it] | [How often to update]|
 
 ### 11. Mockups and Wireframes
 
@@ -206,26 +207,26 @@ flowchart TD
 ### 12. Analytics and Metrics
 
 #### 12.1 Success Metrics
-| Metric | Measurement Method | Target Value | Tracking Frequency |
-|--------|-------------------|--------------|-------------------|
-| User Adoption | Feature usage analytics | [Target %] | Weekly |
-| Task Completion | Success rate tracking | [Target %] | Daily |
-| User Satisfaction | Post-feature surveys | [Rating] | Monthly |
-| Performance | Response time monitoring | [Time] | Continuous |
+| Metric           | Measurement Method      | Target Value | Tracking Frequency |
+|------------------|-------------------------|--------------|-------------------|
+| User Adoption    | Feature usage analytics | [Target %]   | Weekly            |
+| Task Completion  | Success rate tracking   | [Target %]   | Daily             |
+| User Satisfaction| Post-feature surveys    | [Rating]     | Monthly           |
+| Performance      | Response time monitoring| [Time]       | Continuous        |
 
 #### 12.2 Business Impact Metrics
-| Business Metric | Baseline | Target | Timeline |
-|-----------------|----------|--------|----------|
-| [Business KPI] | [Current value] | [Goal value] | [When to achieve] |
+| Business Metric | Baseline        | Target        | Timeline          |
+|-----------------|-----------------|---------------|-------------------|
+| [Business KPI]  | [Current value] | [Goal value]  | [When to achieve] |
 
 ### 13. Communication Plan
 
 #### 13.1 Stakeholder Updates
-| Stakeholder | Update Frequency | Communication Method | Content |
-|-------------|------------------|---------------------|---------|
-| Product Owner | Daily | Standup meetings | Progress updates |
-| Business Users | Weekly | Email summary | Feature status |
-| Management | Bi-weekly | Dashboard | Metrics and milestones |
+| Stakeholder    | Update Frequency | Communication Method | Content                |
+|----------------|------------------|----------------------|------------------------|
+| Product Owner  | Daily            | Standup meetings     | Progress updates       |
+| Business Users | Weekly           | Email summary        | Feature status         |
+| Management     | Bi-weekly        | Dashboard            | Metrics and milestones |
 
 #### 13.2 User Communication
 - Feature announcement plan
@@ -262,31 +263,107 @@ flowchart TD
 - Data model requirements
 
 #### Appendix C: Review and Approval History
-| Version | Date | Reviewer | Comments | Status |
-|---------|------|----------|----------|--------|
-| 0.1 | [Date] | [Reviewer] | [Comments] | Draft |
-| 1.0 | [Date] | [Reviewer] | [Comments] | Approved |
+| Version | Date       | Reviewer      | Comments      | Status    |
+|---------|------------|---------------|---------------|-----------|
+| 0.1     | [Date]     | [Reviewer]    | [Comments]    | Draft     |
+| 1.0     | [Date]     | [Reviewer]    | [Comments]    | Approved  |
 
 ### 6. Non-Functional Requirements
-| Requirement | Specification | Measurement |
-|-------------|---------------|-------------|
-| Performance | [Response time/throughput] | [How to measure] |
-| Security | [Security requirements] | [Security criteria] |
-| Usability | [Usability standards] | [Usability metrics] |
-| Compatibility | [Browser/device support] | [Testing matrix] |
+| Requirement   | Specification              | Measurement        |
+|---------------|----------------------------|--------------------|
+| Performance   | [Response time/throughput] | [How to measure]   |
+| Security      | [Security requirements]    | [Security criteria]|
+| Usability     | [Usability standards]      | [Usability metrics]|
+| Compatibility | [Browser/device support]   | [Testing matrix]   |
 
 ### 7. User Interface Mockups/Wireframes
+
+**MANDATORY: Use Wireframe Alignment Algorithm & Automation**
+
+🔧 **AUTOMATED TOOLS AVAILABLE**:
+- **Validation**: `python3 .github/templates/wireframe_tools.py validate <file>`
+- **Auto-Fix**: `python3 .github/templates/wireframe_tools.py fix <file>`
+- **Check All**: `python3 .github/templates/wireframe_tools.py check-all`
+- **VS Code Tasks**: Use Command Palette → "Tasks: Run Task" → "Validate/Fix Wireframes"
+- **Git Hook**: Pre-commit validation (see installation instructions below)
+
+Before creating ANY wireframe, use the algorithmic approach from `WIREFRAME_ALIGNMENT_ALGORITHM.md`:
+
+**Enhanced Algorithm Rules (6 Rules)**:
+1. **Fixed Border Width**: All border lines must have identical width
+2. **Content Padding**: Content lines must pad to match border width exactly  
+3. **Nested Alignment**: Nested components = parent_width - 4 + inner component consistency
+4. **Width Calculation**: Calculate minimum required width before drawing
+5. **Validation**: Every line must end with same position for border chars (┐, ┤, │, ┘)
+6. **Inner Component Consistency**: All nested components within same level must align closing borders
+
+**CRITICAL**: Inner components must have consistent spacing so all nested border characters align to the same column position.
+
+**Installation Instructions**:
+
+1. **Git Pre-commit Hook** (Recommended):
+   ```bash
+   cp .github/templates/pre-commit-wireframe-check .git/hooks/pre-commit
+   chmod +x .git/hooks/pre-commit
+   ```
+
+2. **VS Code Tasks**:
+   - Copy `.github/templates/wireframe-tasks.json` content to `.vscode/tasks.json`
+   - Access via Command Palette → "Tasks: Run Task"
+
+**Implementation Functions:**
+```python
+# Available in .github/templates/wireframe_tools.py
+def create_aligned_wireframe(content_lines, target_width=None):
+    # Auto-calculate width: 60, 80, 100, 120, or 132 chars
+# Create fixed borders: '┌' + '─' * (width-2) + '┐'         
+# Pad content: '│ ' + content + spaces + ' │'               
 ```
-[ASCII mockup or reference to design files]
-┌─────────────────────────────────┐
-│           Page Title            │
-├─────────────────────────────────┤
-│ [Input Field]  [Button]         │
-│                                 │
-│ [Data Display Area]             │
-│                                 │
-└─────────────────────────────────┘
+
+**Width Selection Matrix:**
+- **60 chars**: Simple forms, basic dialogs
+- **80 chars**: Standard content, moderate tables  
+- **100 chars**: Complex layouts, side-by-side components
+- **120 chars**: Wide data tables with 6+ columns
+- **132 chars**: Extra-wide dashboards and analytics
+
+**Root Cause Prevention**: Misalignment is NOT due to character width differences (all box drawing characters have width=1) but due to improper content padding and width calculation.
+
+**Validation Checklist**:
+- ✅ Run `wireframe_tools.py validate` before committing
+- ✅ Use algorithm functions instead of manual creation
+- ✅ Validate all ┐, ┤, │, ┘ characters align to same position
+- ✅ Test with `assert len(line) == target_width` for every line
+- ✅ Verify cross-platform compatibility (terminal, VS Code, GitHub)
+- ✅ Check bracket matching for all `[button]` elements
+- ✅ Ensure inner component borders align vertically within same level
+
+**Example (100-char width for complex layouts):**
 ```
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Page Title (Width calculated using algorithm)                                                                        │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                                                      │
+│ ┌────────────────────────────────────────────────────────────────────────────────────────────────┐                   │
+│ │ Input Section                                                                                  │                   │
+│ │ [Input Field]                           [Button]                                               │                   │
+│ └────────────────────────────────────────────────────────────────────────────────────────────────┘                   │
+│                                                                                                                      │
+│ ┌────────────────────────────────────────────────────────────────────────────────────────────────┐                   │
+│ │ Data Display Area                                                                              │                   │
+│ │ ┌─────────────┬─────────────┬─────────────┬─────────────────────────────────────────────────┐ │                    │
+│ │ │ Column 1    │ Column 2    │ Status      │ Actions                                         │ │                    │
+│ │ ├─────────────┼─────────────┼─────────────┼─────────────────────────────────────────────────┤ │                    │
+│ │ │ Data Item 1 │ Value 1     │ [●] Active  │ [Edit] [Delete]                                 │ │                    │
+│ │ │ Data Item 2 │ Value 2     │ [!] Pending │ [Edit] [Delete]                                 │ │                    │
+│ │ │ Data Item 3 │ Value 3     │ [○] Inactive│ [Edit] [Delete]                                 │ │                    │
+│ │ └─────────────┴─────────────┴─────────────┴─────────────────────────────────────────────────┘ │                    │
+│ └────────────────────────────────────────────────────────────────────────────────────────────────┘                   │
+│                                                                                                                      │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**AUTOMATION GUARANTEE**: All wireframes will be automatically validated on commit. Manual alignment errors are prevented through tooling.
 
 ### 8. Business Rules
 1. **Rule 1**: [Description of business rule]
@@ -294,9 +371,9 @@ flowchart TD
 3. **Rule 3**: [Description of business rule]
 
 ### 9. Dependencies
-| Dependency | Type | Description | Impact |
-|------------|------|-------------|---------|
-| [Dependency] | [Technical/Business] | [Description] | [Impact if not met] |
+| Dependency     | Type                | Description    | Impact             |
+|----------------|---------------------|----------------|--------------------|
+| [Dependency]   | [Technical/Business]| [Description]  | [Impact if not met]|
 
 ### 10. Test Scenarios
 #### Positive Test Cases
@@ -318,14 +395,14 @@ flowchart TD
 - **Performance Considerations**: [Performance requirements]
 
 ### 12. Risk Assessment
-| Risk | Probability | Impact | Mitigation Strategy |
-|------|-------------|--------|-------------------|
-| [Risk description] | [High/Med/Low] | [High/Med/Low] | [How to mitigate] |
+| Risk               | Probability | Impact      | Mitigation Strategy  |
+|--------------------|-------------|-------------|----------------------|
+| [Risk description] | [H/M/L]     | [H/M/L]     | [How to mitigate]    |
 
 ### 13. Estimation Breakdown
-| Task | Complexity | Estimated Hours | Assignee |
-|------|------------|-----------------|----------|
-| [Task description] | [High/Med/Low] | [Hours] | [Team member] |
+| Task              | Complexity | Estimated Hours | Assignee      |
+|-------------------|------------|-----------------|---------------|
+| [Task description]| [H/M/L]    | [Hours]         | [Team member] |
 
 **Total Estimation**: [Total hours/story points]
 
