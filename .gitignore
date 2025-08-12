@@ -32,3 +32,8 @@ sonarqube/
 *.jar
 *.zip
 node_modules/
+
+# Manualy added files
+*.backup.*
+*.bak.*
+*.log

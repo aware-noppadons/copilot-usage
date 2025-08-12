@@ -55,47 +55,48 @@ flowchart TD
 
 ### 4. ASCII Alternative (Level 0)
 ```
-    Customer ──────┐                    ┌────── Payment Gateway
-                   │                    │
-                   ▼                    ▼
-              ┌─────────────────────────────┐
-              │                             │
-              │     Order Processing        │ ◄──── Inventory
-              │         System              │       System
-              │                             │
-              └─────────────────────────────┘
-                   │                    │
-                   ▼                    ▼
-              Order Confirmation    Receipt
+┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
+│  Customer ──────┐                          ┌────── Payment Gateway                               │
+│                 │                          │                                                     │
+│                 ▼                          ▼                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────────┐                     │
+│  │                                                                         │                     │
+│  │                      Order Processing System                            │                     │
+│  │                                                                         │                     │
+│  └─────────────────────────────────────────────────────────────────────────┘                     │
+│                 │                          ▲                                                     │
+│                 ▼                          │                                                     │
+│  Receipt ◄──────┘                          └────── Inventory                                     │
+└──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### 5. DFD Components Legend
-| Symbol | Component | Description |
-|--------|-----------|-------------|
-| Rectangle | External Entity | Sources/destinations of data outside system boundary |
-| Circle/Oval | Process | Data transformation or processing activity |
-| Open Rectangle | Data Store | Repository of data within the system |
-| Arrow | Data Flow | Movement of data between components |
+| Symbol         | Component       | Description                                          |
+| -------------- | --------------- | ---------------------------------------------------- |
+| Rectangle      | External Entity | Sources/destinations of data outside system boundary |
+| Circle/Oval    | Process         | Data transformation or processing activity           |
+| Open Rectangle | Data Store      | Repository of data within the system                 |
+| Arrow          | Data Flow       | Movement of data between components                  |
 
 ### 6. External Entities
-| Entity | Description | Data Provided | Data Received |
-|--------|-------------|---------------|---------------|
-| [Entity Name] | [Description] | [Input Data] | [Output Data] |
+| Entity        | Description   | Data Provided   | Data Received   |
+| ------------- | ------------- | --------------- | --------------- |
+| [Entity Name] | [Description] | [Input Data]    | [Output Data]   |
 
 ### 7. Processes
-| Process ID | Process Name | Description | Inputs | Outputs | Business Rules |
-|------------|--------------|-------------|---------|---------|----------------|
-| [P.ID] | [Name] | [Description] | [Input Data] | [Output Data] | [Rules] |
+| Process ID   | Process Name   | Description   | Inputs       | Outputs       | Business Rules   |
+| ------------ | -------------- | ------------- | ------------ | ------------- | ---------------- |
+| [P.ID]       | [Name]         | [Description] | [Input Data] | [Output Data] | [Rules]          |
 
 ### 8. Data Stores
-| Store ID | Store Name | Description | Data Elements | Access Type |
-|----------|------------|-------------|---------------|-------------|
-| [D.ID] | [Name] | [Description] | [Data Fields] | [R/W/RW] |
+| Store ID   | Store Name   | Description   | Data Elements   | Access Type   |
+| ---------- | ------------ | ------------- | --------------- | ------------- |
+| [D.ID]     | [Name]       | [Description] | [Data Fields]   | [R/W/RW]      |
 
 ### 9. Data Flows
-| Flow ID | From | To | Data Description | Volume | Frequency |
-|---------|------|----|------------------|---------|-----------|
-| [F.ID] | [Source] | [Destination] | [Data Content] | [Volume] | [Frequency] |
+| Flow ID   | From     | To            | Data Description   | Volume    | Frequency   |
+| --------- | -------- | ------------- | ------------------ | --------- | ----------- |
+| [F.ID]    | [Source] | [Destination] | [Data Content]     | [Volume]  | [Frequency] |
 
 ### 10. Detailed Process Specifications
 #### Process [P.ID]: [Process Name]
@@ -107,9 +108,9 @@ flowchart TD
 - **Performance Requirements**: [Speed, volume, availability]
 
 ### 11. Data Dictionary
-| Data Element | Type | Length | Description | Valid Values | Source |
-|--------------|------|--------|-------------|--------------|---------|
-| [Element] | [Type] | [Size] | [Description] | [Domain] | [Origin] |
+| Data Element   | Type   | Length   | Description   | Valid Values   | Source    |
+| -------------- | ------ | -------- | ------------- | -------------- | --------- |
+| [Element]      | [Type] | [Size]   | [Description] | [Domain]       | [Origin]  |
 
 ### 12. Balancing Rules
 - **Input/Output Balance**: All data flows into a process must be accounted for in outputs

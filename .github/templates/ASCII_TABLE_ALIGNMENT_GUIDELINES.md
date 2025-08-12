@@ -21,7 +21,12 @@
 
 ## Root Cause
 
-ASCII art tables in wireframe mockups had inconsistent column widths between header rows and data rows, making them difficult to read and unprofessional-looking. **Critical Issue:** Emoji characters (🟢🟡🔴○●) have different visual widths than regular ASCII characters, causing significant misalignment.
+ASCII art tables in wireframe mockups had inconsistent column widths between header rows and data rows, making them difficult to read and unprofessional-looking. **Critical Issue:** Emoji characters (🟢🟡🔴○● 📊 🏠 ✅ ❌ 👥 etc.) have different visual widths than regular ASCII characters, causing significant misalignment.
+
+**CRITICAL RULE: NO EMOTICONS/EMOJIS IN WIREFRAMES**
+
+**❌ Prohibited:** 🏠 🔄 📊 👥 📄 📋 📈 ✅ ❌ ☰ 📧 🐙 🤔 😊 😐 🔔 🔍 📝 💭 ⚡ 📱 💡
+**✅ Use Instead:** [H] [R] [*] [U] [P] [I] [T] [Y] [N] [M] [@] [G] [?] [E] [!] [S] [D] [A] [O]
 
 **Solution Implemented:** Replaced all emoji with text-based indicators in brackets [●][!][○][X][#] for consistent single-character width alignment.
 
@@ -48,7 +53,7 @@ ASCII art tables in wireframe mockups had inconsistent column widths between hea
 │ │Mary Smith         │mary@comp.com        │mary_design        │[●] Active     │  92.1%  │Dec 2025 │ │
 │ │Bob Johnson        │bob@comp.com         │bob_backend        │[!] Expiring   │  45.3%  │Nov 2025 │ │
 │ └───────────────────┴─────────────────────┴───────────────────┴───────────────┴─────────┴─────────┘ │
-│                                                         [< Prev] [1] [2] [3] [Next >]     │
+│                                                                   [< Prev] [1] [2] [3] [Next >]     │
 ```
 
 **Improvements:**
@@ -82,11 +87,11 @@ ASCII art tables in wireframe mockups had inconsistent column widths between hea
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                                                      │
 │ ┌─────────────────────────────────────────────────────────────────────────┐                                          │
-│ │ Nested Component 1 (75% width)                                         │                                           │
+│ │ Nested Component 1 (75% width)                                          │                                          │
 │ └─────────────────────────────────────────────────────────────────────────┘                                          │
 │                                                                                                                      │
 │ ┌─────────────────────────────────────────────────────────────────────────────────────────────────────┐              │
-│ │ Full-width Data Table Component (needed for 6+ columns)                                            │               │
+│ │ Full-width Data Table Component (needed for 6+ columns)                                             │              │
 │ └─────────────────────────────────────────────────────────────────────────────────────────────────────┘              │
 │                                                                                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -126,8 +131,8 @@ Choose the appropriate format based on content complexity:
 │                                                                                                  │
 │ ┌──────────────────────────────────────────────────────────────────────────────┐                 │
 │ │ Profile Information                                                          │                 │
-│ │ Name: [John Doe                    ] Email: [john@company.com            ]  │                  │
-│ │ Role: [Developer ▼                 ] Dept:  [Engineering ▼              ]  │                   │
+│ │ Name: [John Doe                    ] Email: [john@company.com           ]    │                 │
+│ │ Role: [Developer ▼                 ] Dept:  [Engineering ▼              ]    │                 │
 │ └──────────────────────────────────────────────────────────────────────────────┘                 │
 │                                                                                                  │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -136,17 +141,17 @@ Choose the appropriate format based on content complexity:
 **100-char Example (Complex Layout):**
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ Analytics Dashboard                                                             [Export] [Settings]                  │
+│ Analytics Dashboard                                                                             [Export] [Settings]  │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                                                      │
-│ ┌──────────────────────────────────────┐ ┌─────────────────────────────────────────────────────┐                     │
-│ │ Usage Chart                          │ │ Department Statistics                               │                     │
-│ │   100% ┌────────────────────────────┐ │ │ Engineering: ████████████████████ 78%              │                     │
-│ │    80% │        ████████████████    │ │ │ Design:      ████████████ 65%                      │                     │
-│ │    60% │    ████            ████    │ │ │ Product:     ████████ 52%                          │                     │
-│ │    40% │████                    ████│ │ │ QA:          ████ 41%                              │                     │
+│ ┌───────────────────────────────────────┐ ┌─────────────────────────────────────────────────────┐                    │
+│ │ Usage Chart                           │ │ Department Statistics                               │                    │
+│ │   100% ┌────────────────────────────┐ │ │ Engineering: ████████████████████ 78%               │                    │
+│ │    80% │        ████████████████    │ │ │ Design:      ████████████ 65%                       │                    │
+│ │    60% │    ████            ████    │ │ │ Product:     ████████ 52%                           │                    │
+│ │    40% │████                    ████│ │ │ QA:          ████ 41%                               │                    │
 │ │        └────────────────────────────┘ │ │                                                     │                    │
-│ └──────────────────────────────────────┘ └─────────────────────────────────────────────────────┘                     │
+│ └───────────────────────────────────────┘ └─────────────────────────────────────────────────────┘                    │
 │                                                                                                                      │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -555,12 +560,12 @@ All state wireframes (loading, error, empty) MUST use the 100-character standard
 5. **Platform Testing**: Test in terminal, GitHub, and VS Code before committing
 
 ### Width Decision Matrix:
-| Content Type | Columns | Complexity | Recommended Width |
-|--------------|---------|------------|-------------------|
-| Dialog/Alert | N/A     | Simple     | 60 chars          |
-| Form/Settings| 2-3     | Standard   | 80 chars          |
-| Dashboard    | 4-5     | Complex    | 100 chars        |
-| Data Table   | 6+      | Very Complex| 120 chars        |
+| Content Type   | Columns   | Complexity   | Recommended Width   |
+| -------------- | --------- | ------------ | ------------------- |
+| Dialog/Alert   | N/A       | Simple       | 60 chars            |
+| Form/Settings  | 2-3       | Standard     | 80 chars            |
+| Dashboard      | 4-5       | Complex      | 100 chars           |
+| Data Table     | 6+        | Very Complex | 120 chars           |
 
 ### Testing Requirements:
 1. Test rendering in terminal (`cat filename.md`)

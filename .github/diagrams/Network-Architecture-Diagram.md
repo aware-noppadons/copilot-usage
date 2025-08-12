@@ -75,47 +75,47 @@ flowchart TD
 ### 4. ASCII Alternative
 ```
 Internet
-    │
-┌───▼────┐    ┌─────────────┐
-│   WAF  │───▶│Load Balancer│
-└────────┘    └─────┬───────┘
-                    │
-              ┌─────▼─────┐
-              │Public Zone│
-              │Web Servers│
-              └─────┬─────┘
-                    │
-              ┌─────▼──────┐
-              │Private Zone│
-              │App Servers │
-              └─────┬──────┘
-                    │
-              ┌─────▼──────┐
-              │DB Subnet   │
-              │Database    │
-              └────────────┘
+│                                                          │
+┌──────────────────────────────────────────────────────────┐
+│   WAF  │───▶│Load Balance                                │
+└──────────────────────────────────────────────────────────┘
+│                                                          │
+┌──────────────────────────────────────────────────────────┐
+│             │Public Zon                                  │
+│             │Web Server                                  │
+└──────────────────────────────────────────────────────────┘
+│                                                          │
+┌──────────────────────────────────────────────────────────┐
+│             │Private Zon                                 │
+│             │App Servers                                 │
+└──────────────────────────────────────────────────────────┘
+│                                                          │
+┌──────────────────────────────────────────────────────────┐
+│             │DB Subnet                                   │
+│             │Database                                    │
+└──────────────────────────────────────────────────────────┘
 ```
 
 ### 5. Network Zones
-| Zone | CIDR | Purpose | Security Level | Access Rules |
-|------|------|---------|----------------|--------------|
-| [Zone Name] | [IP Range] | [Purpose] | [Level] | [Access Rules] |
+| Zone        | CIDR       | Purpose   | Security Level   | Access Rules   |
+| ----------- | ---------- | --------- | ---------------- | -------------- |
+| [Zone Name] | [IP Range] | [Purpose] | [Level]          | [Access Rules] |
 
 ### 6. Network Components
-| Component | Type | Location | IP Address | Purpose | Specifications |
-|-----------|------|----------|------------|---------|----------------|
-| [Component] | [Type] | [Zone] | [IP] | [Purpose] | [Specs] |
+| Component   | Type   | Location   | IP Address   | Purpose   | Specifications   |
+| ----------- | ------ | ---------- | ------------ | --------- | ---------------- |
+| [Component] | [Type] | [Zone]     | [IP]         | [Purpose] | [Specs]          |
 
 ### 7. Network Connectivity
-| From | To | Protocol | Port | Purpose | Security |
-|------|----|---------:|------|---------|----------|
+| From     | To       | Protocol   | Port   | Purpose   | Security   |
+| -------- | -------- | ---------: | ------ | --------- | ---------- |
 | [Source] | [Target] | [Protocol] | [Port] | [Purpose] | [Security] |
 
 ### 8. Security Architecture
 #### Firewalls and Security Groups
-| Rule | Direction | Source | Destination | Protocol | Port | Action |
-|------|-----------|--------|-------------|----------|------|--------|
-| [Rule Name] | [In/Out] | [Source] | [Destination] | [Protocol] | [Port] | [Allow/Deny] |
+| Rule        | Direction   | Source   | Destination   | Protocol   | Port   | Action       |
+| ----------- | ----------- | -------- | ------------- | ---------- | ------ | ------------ |
+| [Rule Name] | [In/Out]    | [Source] | [Destination] | [Protocol] | [Port] | [Allow/Deny] |
 
 #### Network Segmentation
 - **DMZ Zone**: Public-facing components with restricted access
@@ -124,9 +124,9 @@ Internet
 - **Management Zone**: Administrative and monitoring tools
 
 ### 9. Load Balancing Strategy
-| Load Balancer | Type | Algorithm | Health Checks | Backend Servers |
-|---------------|------|-----------|---------------|-----------------|
-| [LB Name] | [Type] | [Algorithm] | [Health Check] | [Servers] |
+| Load Balancer   | Type   | Algorithm   | Health Checks   | Backend Servers   |
+| --------------- | ------ | ----------- | --------------- | ----------------- |
+| [LB Name]       | [Type] | [Algorithm] | [Health Check]  | [Servers]         |
 
 ### 10. High Availability & Disaster Recovery
 #### Redundancy
@@ -141,14 +141,14 @@ Internet
 - **Network Monitoring**: Continuous monitoring with alerting
 
 ### 11. Monitoring & Logging
-| Component | Monitoring Tool | Metrics Collected | Log Destination |
-|-----------|-----------------|-------------------|-----------------|
-| [Component] | [Tool] | [Metrics] | [Log Server] |
+| Component   | Monitoring Tool   | Metrics Collected   | Log Destination   |
+| ----------- | ----------------- | ------------------- | ----------------- |
+| [Component] | [Tool]            | [Metrics]           | [Log Server]      |
 
 ### 12. Network Performance
 #### Bandwidth Requirements
-| Connection | Bandwidth | Latency | Throughput |
-|------------|-----------|---------|------------|
+| Connection   | Bandwidth   | Latency   | Throughput   |
+| ------------ | ----------- | --------- | ------------ |
 | [Connection] | [Bandwidth] | [Latency] | [Throughput] |
 
 #### Capacity Planning

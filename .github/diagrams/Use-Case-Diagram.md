@@ -59,27 +59,27 @@ flowchart TD
          │         │    └─────────────────┘                  │
          │         │             │                           │
     Secondary ─────┘    ┌─────────────────┐                  │
-    Actor               │   Use Case 4    │─────────────────┘
+    Actor               │   Use Case 4    │──────────────────┘
                         └─────────────────┘
 ```
 
 ### 5. Actors
-| Actor | Type | Description | Goals |
-|-------|------|-------------|-------|
+| Actor        | Type                         | Description   | Goals        |
+| ------------ | ---------------------------- | ------------- | ------------ |
 | [Actor Name] | [Primary/Secondary/External] | [Description] | [Main Goals] |
 
 ### 6. Use Cases
-| Use Case | Priority | Complexity | Description | Preconditions | Postconditions |
-|----------|----------|------------|-------------|---------------|----------------|
-| [UC Name] | [High/Medium/Low] | [Simple/Medium/Complex] | [Description] | [Prerequisites] | [Results] |
+| Use Case   | Priority          | Complexity              | Description   | Preconditions   | Postconditions   |
+| ---------- | ----------------- | ----------------------- | ------------- | --------------- | ---------------- |
+| [UC Name]  | [High/Medium/Low] | [Simple/Medium/Complex] | [Description] | [Prerequisites] | [Results]        |
 
 ### 7. Relationships
-| Type | From | To | Description |
-|------|------|----|-------------|
-| Association | [Actor] | [Use Case] | [Interaction] |
-| Include | [Base UC] | [Included UC] | [Mandatory inclusion] |
-| Extend | [Extension UC] | [Base UC] | [Optional extension] |
-| Generalization | [Specific Actor] | [General Actor] | [Inheritance] |
+| Type           | From             | To              | Description           |
+| -------------- | ---------------- | --------------- | --------------------- |
+| Association    | [Actor]          | [Use Case]      | [Interaction]         |
+| Include        | [Base UC]        | [Included UC]   | [Mandatory inclusion] |
+| Extend         | [Extension UC]   | [Base UC]       | [Optional extension]  |
+| Generalization | [Specific Actor] | [General Actor] | [Inheritance]         |
 
 ### 8. Use Case Descriptions
 #### [Use Case Name]
