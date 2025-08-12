@@ -18,7 +18,7 @@ NC='\033[0m' # No Color
 # Script configuration
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-WIREFRAME_STANDARDS_FILE="$PROJECT_ROOT/wireframe_standards.md"
+WIREFRAME_STANDARDS_FILE="$SCRIPT_DIR/wireframe_standards.md"
 LOG_FILE="$PROJECT_ROOT/wireframe_validation.log"
 
 # Command line options

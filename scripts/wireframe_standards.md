@@ -448,6 +448,6 @@ Tablet (768px):
 - Accessibility Guidelines: WCAG 2.1 documentation
 
 ### Implementation Documentation:
-- [`scripts/WIREFRAME_VALIDATION_IMPLEMENTATION.md`](scripts/WIREFRAME_VALIDATION_IMPLEMENTATION.md) - Complete validation system guide
-- [`scripts/TABLE_ALIGNMENT_IMPLEMENTATION.md`](scripts/TABLE_ALIGNMENT_IMPLEMENTATION.md) - Table formatting implementation details
-- [`scripts/README.md`](scripts/README.md) - Quick start guide and usage examples
+- [`WIREFRAME_VALIDATION_IMPLEMENTATION.md`](WIREFRAME_VALIDATION_IMPLEMENTATION.md) - Complete validation system guide
+- [`TABLE_ALIGNMENT_IMPLEMENTATION.md`](TABLE_ALIGNMENT_IMPLEMENTATION.md) - Table formatting implementation details
+- [`README.md`](README.md) - Quick start guide and usage examples

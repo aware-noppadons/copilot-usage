@@ -17,14 +17,38 @@ Ensures all wireframes use ASCII characters only to prevent:
 1. **`validate-wireframes.sh`** - Main validation and auto-fix script (includes table alignment)
 2. **`wireframe-watcher.sh`** - Monitors files for changes and validates automatically
 3. **`format-tables.sh`** - Standalone markdown table formatter with alignment
+4. **`fix_md_tables.py`** - Python script for advanced table formatting
+5. **`start-all-mcp.sh`** - Script to start all MCP servers
+6. **`wireframe_tools.py`** - Advanced Python wireframe validation and alignment tools
+7. **`setup-wireframe-automation.sh`** - Setup script for wireframe automation
+
+### 🗂️ Configuration & Hooks
+
+8. **`git-hooks/pre-commit-wireframe-check`** - Git pre-commit hook for wireframe validation
+9. **`wireframe-tasks.json`** - VS Code tasks configuration for wireframe workflows
 
 ### 📋 Standards & Documentation
 
-4. **`../wireframe_standards.md`** - Comprehensive ASCII-only wireframe guidelines
-5. **`WIREFRAME_VALIDATION_IMPLEMENTATION.md`** - Complete wireframe validation system documentation
-6. **`TABLE_ALIGNMENT_IMPLEMENTATION.md`** - Markdown table alignment rules and implementation
+10. **`wireframe_standards.md`** - Comprehensive ASCII-only wireframe guidelines
+11. **`WIREFRAME_VALIDATION_IMPLEMENTATION.md`** - Complete wireframe validation system documentation
+12. **`TABLE_ALIGNMENT_IMPLEMENTATION.md`** - Markdown table alignment rules and implementation
 
 ## 🚀 Quick Start
+
+### 🛠️ Setup and Installation
+
+```bash
+# Run the setup script to install all wireframe automation
+./scripts/setup-wireframe-automation.sh
+
+# Install git hooks for automatic validation
+cp scripts/git-hooks/pre-commit-wireframe-check .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+
+# Make all scripts executable
+chmod +x scripts/*.sh
+chmod +x scripts/*.py
+```
 
 ### One-Time Validation
 ```bash
@@ -231,7 +255,7 @@ brew install fswatch
 
 ## 📚 Related Documentation
 
-- [`../wireframe_standards.md`](../wireframe_standards.md) - Complete ASCII wireframe standards
+- [`wireframe_standards.md`](wireframe_standards.md) - Complete ASCII wireframe standards
 - [`WIREFRAME_VALIDATION_IMPLEMENTATION.md`](WIREFRAME_VALIDATION_IMPLEMENTATION.md) - Detailed implementation guide for wireframe validation system
 - [`TABLE_ALIGNMENT_IMPLEMENTATION.md`](TABLE_ALIGNMENT_IMPLEMENTATION.md) - Complete table alignment rules and usage guide
 - [`../generated_doc/business_analysis/wireframes.md`](../generated_doc/business_analysis/wireframes.md) - Example compliant wireframes
