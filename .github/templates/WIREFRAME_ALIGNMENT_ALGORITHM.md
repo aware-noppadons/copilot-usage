@@ -199,12 +199,12 @@ def validate_inner_component_alignment(wireframe_lines):
 
 ## Width Selection Matrix
 
-| Content Complexity | Recommended Width | Use Cases |
-|-------------------|------------------|-----------|
-| Simple forms, basic content | 60 chars | Login forms, simple dialogs |
-| Standard interfaces | 80 chars | Settings panels, user profiles |
-| Complex layouts | 100 chars | Data tables, multi-column layouts |
-| Dashboard views | 120 chars | Analytics, admin panels, complex dashboards |
+| Content Complexity          | Recommended Width  | Use Cases                                   |
+| --------------------------- | ------------------ | ------------------------------------------- |
+| Simple forms, basic content | 60 chars           | Login forms, simple dialogs                 |
+| Standard interfaces         | 80 chars           | Settings panels, user profiles              |
+| Complex layouts             | 100 chars          | Data tables, multi-column layouts           |
+| Dashboard views             | 120 chars          | Analytics, admin panels, complex dashboards |
 
 ## Prevention Checklist
 

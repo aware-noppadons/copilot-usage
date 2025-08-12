@@ -135,9 +135,9 @@ Facilitate deeper collaboration and discussion among agents to solve complex pro
 ```
 
 ### Idea Evaluation Matrix
-| Idea | Business Value | Technical Feasibility | Implementation Effort | Risk Level | Priority |
-|------|----------------|----------------------|----------------------|------------|----------|
-| [Idea 1] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] | [High/Med/Low] |
+| Idea     | Business Value   | Technical Feasibility  | Implementation Effort  | Risk Level     | Priority       |
+| -------- | ---------------- | ---------------------- | ---------------------- | -------------- | -------------- |
+| [Idea 1] | [High/Med/Low]   | [High/Med/Low]         | [High/Med/Low]         | [High/Med/Low] | [High/Med/Low] |
 
 ### Decision Record Template
 ```markdown

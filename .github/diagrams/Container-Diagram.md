@@ -62,19 +62,19 @@ flowchart LR
 ```
 
 ### 5. Container Inventory
-| Container | Technology | Purpose | Scaling Strategy | Dependencies |
-|-----------|------------|---------|------------------|--------------|
-| [Container Name] | [Tech Stack] | [Purpose] | [Strategy] | [Dependencies] |
+| Container        | Technology   | Purpose   | Scaling Strategy   | Dependencies   |
+| ---------------- | ------------ | --------- | ------------------ | -------------- |
+| [Container Name] | [Tech Stack] | [Purpose] | [Strategy]         | [Dependencies] |
 
 ### 6. Technology Decisions
-| Decision | Rationale | Alternatives Considered | Trade-offs |
-|----------|-----------|------------------------|------------|
-| [Technology Choice] | [Why chosen] | [Other options] | [Pros/Cons] |
+| Decision            | Rationale    | Alternatives Considered  | Trade-offs   |
+| ------------------- | ------------ | ------------------------ | ------------ |
+| [Technology Choice] | [Why chosen] | [Other options]          | [Pros/Cons]  |
 
 ### 7. Container Relationships
-| From Container | To Container | Relationship Type | Protocol | Purpose |
-|----------------|--------------|-------------------|----------|---------|
-| [Source] | [Target] | [Type] | [Protocol] | [Purpose] |
+| From Container   | To Container   | Relationship Type   | Protocol   | Purpose   |
+| ---------------- | -------------- | ------------------- | ---------- | --------- |
+| [Source]         | [Target]       | [Type]              | [Protocol] | [Purpose] |
 
 ### 8. Deployment Considerations
 - **Containerization**: Docker containers, Kubernetes orchestration

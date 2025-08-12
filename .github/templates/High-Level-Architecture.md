@@ -14,10 +14,10 @@ Provides a comprehensive framework for documenting system architecture at the hi
 **Next Review Date**: [Scheduled review date]  
 
 ### 2. Document Control
-| Version | Date | Author | Reviewer | Approver | Changes |
-|---------|------|--------|----------|----------|---------|
-| 1.0 | [Date] | [Author] | [Reviewer] | [Approver] | [Initial version] |
-| 1.1 | [Date] | [Author] | [Reviewer] | [Approver] | [Change description] |
+| Version   | Date   | Author   | Reviewer   | Approver   | Changes              |
+| --------- | ------ | -------- | ---------- | ---------- | -------------------- |
+| 1.0       | [Date] | [Author] | [Reviewer] | [Approver] | [Initial version]    |
+| 1.1       | [Date] | [Author] | [Reviewer] | [Approver] | [Change description] |
 
 ### 3. Executive Summary
 **Project Overview**: [Brief description of the system and its purpose]  
@@ -37,8 +37,8 @@ Provides a comprehensive framework for documenting system architecture at the hi
 ### 4. Business Context
 
 #### 4.1 Business Drivers
-| Driver | Description | Priority | Impact |
-|--------|-------------|----------|--------|
+| Driver              | Description   | Priority        | Impact            |
+| ------------------- | ------------- | --------------- | ----------------- |
 | [Business Driver 1] | [Description] | High/Medium/Low | [Business impact] |
 | [Business Driver 2] | [Description] | High/Medium/Low | [Business impact] |
 
@@ -56,9 +56,9 @@ Provides a comprehensive framework for documenting system architecture at the hi
 - **Usability**: [User experience requirements]
 
 #### 4.3 Success Criteria
-| Criteria | Measurement | Target | Timeline |
-|----------|-------------|--------|----------|
-| Business Metric 1 | [How measured] | [Target value] | [Timeframe] |
+| Criteria           | Measurement    | Target         | Timeline    |
+| ------------------ | -------------- | -------------- | ----------- |
+| Business Metric 1  | [How measured] | [Target value] | [Timeframe] |
 | Technical Metric 1 | [How measured] | [Target value] | [Timeframe] |
 
 ### 5. System Context
@@ -91,28 +91,28 @@ graph TB
 ```
 
 #### 5.2 Stakeholders
-| Stakeholder | Role | Interest | Influence | Engagement |
-|-------------|------|----------|-----------|------------|
-| [Business Sponsor] | Decision Maker | [Primary interest] | High | [Engagement approach] |
-| [End Users] | System Users | [User needs] | Medium | [Engagement method] |
-| [IT Operations] | System Operators | [Operational concerns] | High | [Engagement strategy] |
-| [Security Team] | Compliance | [Security requirements] | High | [Engagement plan] |
+| Stakeholder        | Role             | Interest                | Influence   | Engagement            |
+| ------------------ | ---------------- | ----------------------- | ----------- | --------------------- |
+| [Business Sponsor] | Decision Maker   | [Primary interest]      | High        | [Engagement approach] |
+| [End Users]        | System Users     | [User needs]            | Medium      | [Engagement method]   |
+| [IT Operations]    | System Operators | [Operational concerns]  | High        | [Engagement strategy] |
+| [Security Team]    | Compliance       | [Security requirements] | High        | [Engagement plan]     |
 
 #### 5.3 External Dependencies
-| System/Service | Type | Interface | SLA | Risk Level |
-|----------------|------|-----------|-----|------------|
-| [External System 1] | [Data Provider/Service] | [API/File/Database] | [Availability SLA] | High/Medium/Low |
-| [External System 2] | [Authentication/Payment] | [API/SDK] | [Performance SLA] | High/Medium/Low |
+| System/Service      | Type                     | Interface           | SLA                | Risk Level      |
+| ------------------- | ------------------------ | ------------------- | ------------------ | --------------- |
+| [External System 1] | [Data Provider/Service]  | [API/File/Database] | [Availability SLA] | High/Medium/Low |
+| [External System 2] | [Authentication/Payment] | [API/SDK]           | [Performance SLA]  | High/Medium/Low |
 
 ### 6. Architecture Overview
 
 #### 6.1 Architecture Principles
-| Principle | Description | Rationale | Impact |
-|-----------|-------------|-----------|--------|
-| Modularity | [Modular design approach] | [Why this principle] | [How it affects design] |
-| Scalability | [Horizontal scaling approach] | [Business need] | [Design implications] |
-| Security | [Security-first design] | [Compliance needs] | [Architecture impact] |
-| Maintainability | [Easy to maintain/modify] | [Long-term sustainability] | [Development approach] |
+| Principle       | Description                   | Rationale                  | Impact                  |
+| --------------- | ----------------------------- | -------------------------- | ----------------------- |
+| Modularity      | [Modular design approach]     | [Why this principle]       | [How it affects design] |
+| Scalability     | [Horizontal scaling approach] | [Business need]            | [Design implications]   |
+| Security        | [Security-first design]       | [Compliance needs]         | [Architecture impact]   |
+| Maintainability | [Easy to maintain/modify]     | [Long-term sustainability] | [Development approach]  |
 
 #### 6.2 Architecture Styles and Patterns
 **Primary Architecture Style**: [Microservices/Monolith/SOA]  
@@ -165,12 +165,12 @@ graph TB
 ```
 
 #### 7.2 Container Descriptions
-| Container | Technology | Purpose | Scaling | Dependencies |
-|-----------|------------|---------|---------|--------------|
-| Web Application | [React/Angular/Vue] | [User interface for web users] | [Horizontal] | [API Gateway] |
-| Mobile App | [Native/React Native/Flutter] | [Mobile user interface] | [N/A] | [API Gateway] |
-| API Gateway | [Kong/AWS API GW/Nginx] | [API routing and security] | [Horizontal] | [Backend Services] |
-| Service 1 | [Node.js/Java/Python] | [Core business logic] | [Horizontal] | [Database, Cache] |
+| Container       | Technology                    | Purpose                        | Scaling      | Dependencies       |
+| --------------- | ----------------------------- | ------------------------------ | ------------ | ------------------ |
+| Web Application | [React/Angular/Vue]           | [User interface for web users] | [Horizontal] | [API Gateway]      |
+| Mobile App      | [Native/React Native/Flutter] | [Mobile user interface]        | [N/A]        | [API Gateway]      |
+| API Gateway     | [Kong/AWS API GW/Nginx]       | [API routing and security]     | [Horizontal] | [Backend Services] |
+| Service 1       | [Node.js/Java/Python]         | [Core business logic]          | [Horizontal] | [Database, Cache]  |
 
 ### 8. Component Architecture
 
@@ -214,11 +214,11 @@ graph TB
 ```
 
 #### 8.2 Component Descriptions
-| Component | Responsibility | Technology | Interface | Dependencies |
-|-----------|----------------|------------|-----------|--------------|
-| User Interface | [UI responsibilities] | [Technology stack] | [Interface type] | [Dependencies] |
-| API Controllers | [API management] | [Framework] | [REST/GraphQL] | [Business Services] |
-| Business Service 1 | [Core business logic] | [Technology] | [Internal API] | [Data layer] |
+| Component          | Responsibility        | Technology         | Interface        | Dependencies        |
+| ------------------ | --------------------- | ------------------ | ---------------- | ------------------- |
+| User Interface     | [UI responsibilities] | [Technology stack] | [Interface type] | [Dependencies]      |
+| API Controllers    | [API management]      | [Framework]        | [REST/GraphQL]   | [Business Services] |
+| Business Service 1 | [Core business logic] | [Technology]       | [Internal API]   | [Data layer]        |
 
 ### 9. Data Architecture
 
@@ -262,11 +262,11 @@ graph TB
 ```
 
 #### 9.2 Data Stores
-| Data Store | Type | Technology | Purpose | Backup Strategy |
-|------------|------|------------|---------|-----------------|
-| Primary Database | OLTP | [PostgreSQL/MySQL/etc.] | [Transactional data] | [Backup approach] |
-| Data Warehouse | OLAP | [Snowflake/Redshift/etc.] | [Analytics and reporting] | [Backup strategy] |
-| Cache Layer | Cache | [Redis/Memcached] | [Performance optimization] | [Recovery plan] |
+| Data Store       | Type   | Technology                | Purpose                    | Backup Strategy   |
+| ---------------- | ------ | ------------------------- | -------------------------- | ----------------- |
+| Primary Database | OLTP   | [PostgreSQL/MySQL/etc.]   | [Transactional data]       | [Backup approach] |
+| Data Warehouse   | OLAP   | [Snowflake/Redshift/etc.] | [Analytics and reporting]  | [Backup strategy] |
+| Cache Layer      | Cache  | [Redis/Memcached]         | [Performance optimization] | [Recovery plan]   |
 
 #### 9.3 Data Flow
 **Primary Data Flows**:
@@ -281,21 +281,21 @@ graph TB
 ### 10. Technology Stack
 
 #### 10.1 Technology Choices
-| Layer | Technology | Version | Rationale | Alternatives Considered |
-|-------|------------|---------|-----------|------------------------|
-| Frontend | [React/Angular/Vue] | [Version] | [Why chosen] | [Other options] |
-| Backend | [Node.js/Java/Python] | [Version] | [Why chosen] | [Other options] |
-| Database | [PostgreSQL/MySQL] | [Version] | [Why chosen] | [Other options] |
-| Cache | [Redis/Memcached] | [Version] | [Why chosen] | [Other options] |
-| Message Queue | [RabbitMQ/Kafka] | [Version] | [Why chosen] | [Other options] |
+| Layer         | Technology            | Version   | Rationale    | Alternatives Considered  |
+| ------------- | --------------------- | --------- | ------------ | ------------------------ |
+| Frontend      | [React/Angular/Vue]   | [Version] | [Why chosen] | [Other options]          |
+| Backend       | [Node.js/Java/Python] | [Version] | [Why chosen] | [Other options]          |
+| Database      | [PostgreSQL/MySQL]    | [Version] | [Why chosen] | [Other options]          |
+| Cache         | [Redis/Memcached]     | [Version] | [Why chosen] | [Other options]          |
+| Message Queue | [RabbitMQ/Kafka]      | [Version] | [Why chosen] | [Other options]          |
 
 #### 10.2 Infrastructure Stack
-| Component | Technology | Environment | Rationale |
-|-----------|------------|-------------|-----------|
-| Cloud Provider | [AWS/Azure/GCP] | [Multi-environment] | [Why chosen] |
-| Container Platform | [Docker/Kubernetes] | [Production] | [Orchestration needs] |
-| CI/CD | [Jenkins/GitHub Actions] | [All environments] | [Automation requirements] |
-| Monitoring | [DataDog/New Relic] | [Production] | [Observability needs] |
+| Component          | Technology               | Environment         | Rationale                 |
+| ------------------ | ------------------------ | ------------------- | ------------------------- |
+| Cloud Provider     | [AWS/Azure/GCP]          | [Multi-environment] | [Why chosen]              |
+| Container Platform | [Docker/Kubernetes]      | [Production]        | [Orchestration needs]     |
+| CI/CD              | [Jenkins/GitHub Actions] | [All environments]  | [Automation requirements] |
+| Monitoring         | [DataDog/New Relic]      | [Production]        | [Observability needs]     |
 
 ### 11. Security Architecture
 
@@ -332,29 +332,29 @@ graph TB
 ```
 
 #### 11.2 Security Controls
-| Control Type | Implementation | Technology | Compliance |
-|--------------|----------------|------------|------------|
-| Authentication | [Multi-factor auth] | [Auth0/Okta] | [Standards met] |
-| Authorization | [Role-based access] | [Custom/Framework] | [Compliance requirements] |
-| Data Encryption | [At rest and in transit] | [TLS/AES] | [Encryption standards] |
-| Network Security | [Firewalls, VPN] | [Cloud native] | [Network policies] |
+| Control Type     | Implementation           | Technology         | Compliance                |
+| ---------------- | ------------------------ | ------------------ | ------------------------- |
+| Authentication   | [Multi-factor auth]      | [Auth0/Okta]       | [Standards met]           |
+| Authorization    | [Role-based access]      | [Custom/Framework] | [Compliance requirements] |
+| Data Encryption  | [At rest and in transit] | [TLS/AES]          | [Encryption standards]    |
+| Network Security | [Firewalls, VPN]         | [Cloud native]     | [Network policies]        |
 
 #### 11.3 Threat Model
-| Threat | Likelihood | Impact | Mitigation | Residual Risk |
-|--------|------------|--------|------------|---------------|
-| [Data Breach] | Medium | High | [Security controls] | Low |
-| [DDoS Attack] | Low | Medium | [CDN, Rate limiting] | Low |
-| [Insider Threat] | Low | High | [Access controls, monitoring] | Medium |
+| Threat           | Likelihood   | Impact   | Mitigation                    | Residual Risk   |
+| ---------------- | ------------ | -------- | ----------------------------- | --------------- |
+| [Data Breach]    | Medium       | High     | [Security controls]           | Low             |
+| [DDoS Attack]    | Low          | Medium   | [CDN, Rate limiting]          | Low             |
+| [Insider Threat] | Low          | High     | [Access controls, monitoring] | Medium          |
 
 ### 12. Performance and Scalability
 
 #### 12.1 Performance Requirements
-| Metric | Target | Measurement | Current Baseline |
-|--------|--------|-------------|------------------|
-| Response Time | <200ms | [How measured] | [Current performance] |
-| Throughput | 1000 TPS | [Measurement method] | [Current throughput] |
-| Concurrent Users | 10,000 | [Load testing] | [Current capacity] |
-| Availability | 99.9% | [Uptime monitoring] | [Current availability] |
+| Metric           | Target   | Measurement          | Current Baseline       |
+| ---------------- | -------- | -------------------- | ---------------------- |
+| Response Time    | <200ms   | [How measured]       | [Current performance]  |
+| Throughput       | 1000 TPS | [Measurement method] | [Current throughput]   |
+| Concurrent Users | 10,000   | [Load testing]       | [Current capacity]     |
+| Availability     | 99.9%    | [Uptime monitoring]  | [Current availability] |
 
 #### 12.2 Scalability Strategy
 ```mermaid
@@ -389,11 +389,11 @@ graph LR
 ```
 
 #### 12.3 Capacity Planning
-| Component | Current Capacity | Growth Rate | 1-Year Projection | Scaling Plan |
-|-----------|------------------|-------------|-------------------|--------------|
-| [Application Servers] | [Current] | [Monthly %] | [Projected need] | [Scaling approach] |
-| [Database] | [Current] | [Monthly %] | [Projected need] | [Scaling strategy] |
-| [Storage] | [Current] | [Monthly %] | [Projected need] | [Storage plan] |
+| Component             | Current Capacity   | Growth Rate   | 1-Year Projection   | Scaling Plan       |
+| --------------------- | ------------------ | ------------- | ------------------- | ------------------ |
+| [Application Servers] | [Current]          | [Monthly %]   | [Projected need]    | [Scaling approach] |
+| [Database]            | [Current]          | [Monthly %]   | [Projected need]    | [Scaling strategy] |
+| [Storage]             | [Current]          | [Monthly %]   | [Projected need]    | [Storage plan]     |
 
 ### 13. Integration Architecture
 
@@ -427,11 +427,11 @@ graph TB
 ```
 
 #### 13.2 Integration Patterns
-| Pattern | Use Case | Technology | Benefits | Challenges |
-|---------|----------|------------|----------|------------|
-| [API Gateway] | [External API access] | [Technology] | [Benefits] | [Challenges] |
-| [Event-Driven] | [Async communication] | [Message broker] | [Decoupling] | [Complexity] |
-| [Batch Integration] | [Data synchronization] | [ETL tools] | [Efficiency] | [Latency] |
+| Pattern             | Use Case               | Technology       | Benefits     | Challenges   |
+| ------------------- | ---------------------- | ---------------- | ------------ | ------------ |
+| [API Gateway]       | [External API access]  | [Technology]     | [Benefits]   | [Challenges] |
+| [Event-Driven]      | [Async communication]  | [Message broker] | [Decoupling] | [Complexity] |
+| [Batch Integration] | [Data synchronization] | [ETL tools]      | [Efficiency] | [Latency]    |
 
 ### 14. Deployment Architecture
 
@@ -466,12 +466,12 @@ graph TB
 ```
 
 #### 14.2 Environment Configuration
-| Environment | Purpose | Infrastructure | Data | Access |
-|-------------|---------|----------------|------|--------|
-| Development | [Feature development] | [Dev infrastructure] | [Test data] | [Developer access] |
-| Testing | [Quality assurance] | [Test infrastructure] | [Test datasets] | [QA team access] |
-| Staging | [Pre-production validation] | [Production-like] | [Sanitized prod data] | [Limited access] |
-| Production | [Live system] | [Production setup] | [Live data] | [Restricted access] |
+| Environment   | Purpose                     | Infrastructure        | Data                  | Access              |
+| ------------- | --------------------------- | --------------------- | --------------------- | ------------------- |
+| Development   | [Feature development]       | [Dev infrastructure]  | [Test data]           | [Developer access]  |
+| Testing       | [Quality assurance]         | [Test infrastructure] | [Test datasets]       | [QA team access]    |
+| Staging       | [Pre-production validation] | [Production-like]     | [Sanitized prod data] | [Limited access]    |
+| Production    | [Live system]               | [Production setup]    | [Live data]           | [Restricted access] |
 
 #### 14.3 Deployment Strategy
 **Deployment Model**: [Blue-Green/Canary/Rolling]  
@@ -512,21 +512,21 @@ graph TB
 ```
 
 #### 15.2 Operational Requirements
-| Requirement | Implementation | Tools | SLA |
-|-------------|----------------|-------|-----|
-| Monitoring | [Monitoring strategy] | [Monitoring tools] | [Response time] |
-| Logging | [Logging approach] | [Log management] | [Log retention] |
-| Backup | [Backup strategy] | [Backup tools] | [Recovery time] |
-| Disaster Recovery | [DR plan] | [DR tools] | [Recovery objectives] |
+| Requirement       | Implementation        | Tools              | SLA                   |
+| ----------------- | --------------------- | ------------------ | --------------------- |
+| Monitoring        | [Monitoring strategy] | [Monitoring tools] | [Response time]       |
+| Logging           | [Logging approach]    | [Log management]   | [Log retention]       |
+| Backup            | [Backup strategy]     | [Backup tools]     | [Recovery time]       |
+| Disaster Recovery | [DR plan]             | [DR tools]         | [Recovery objectives] |
 
 ### 16. Architecture Decisions
 
 #### 16.1 Key Architecture Decisions
-| Decision ID | Decision | Rationale | Alternatives | Impact |
-|-------------|----------|-----------|--------------|--------|
-| AD-001 | [Microservices vs Monolith] | [Reasoning] | [Other options] | [Impact assessment] |
-| AD-002 | [Database technology] | [Why chosen] | [Other databases] | [Performance impact] |
-| AD-003 | [Cloud provider] | [Selection criteria] | [Other providers] | [Cost and capability] |
+| Decision ID   | Decision                    | Rationale            | Alternatives      | Impact                |
+| ------------- | --------------------------- | -------------------- | ----------------- | --------------------- |
+| AD-001        | [Microservices vs Monolith] | [Reasoning]          | [Other options]   | [Impact assessment]   |
+| AD-002        | [Database technology]       | [Why chosen]         | [Other databases] | [Performance impact]  |
+| AD-003        | [Cloud provider]            | [Selection criteria] | [Other providers] | [Cost and capability] |
 
 #### 16.2 Architecture Decision Records (ADRs)
 **ADR-001: [Decision Title]**  
@@ -539,34 +539,34 @@ graph TB
 ### 17. Quality Attributes
 
 #### 17.1 Quality Attribute Requirements
-| Quality Attribute | Requirement | Measurement | Architecture Support |
-|-------------------|-------------|-------------|---------------------|
-| Performance | [Specific requirement] | [How measured] | [Architectural features] |
-| Scalability | [Scaling requirement] | [Scaling metrics] | [Scaling mechanisms] |
-| Availability | [Uptime requirement] | [Availability measurement] | [Redundancy design] |
-| Security | [Security requirement] | [Security metrics] | [Security controls] |
-| Maintainability | [Maintenance requirement] | [Maintenance metrics] | [Design for maintenance] |
+| Quality Attribute   | Requirement               | Measurement                | Architecture Support     |
+| ------------------- | ------------------------- | -------------------------- | ------------------------ |
+| Performance         | [Specific requirement]    | [How measured]             | [Architectural features] |
+| Scalability         | [Scaling requirement]     | [Scaling metrics]          | [Scaling mechanisms]     |
+| Availability        | [Uptime requirement]      | [Availability measurement] | [Redundancy design]      |
+| Security            | [Security requirement]    | [Security metrics]         | [Security controls]      |
+| Maintainability     | [Maintenance requirement] | [Maintenance metrics]      | [Design for maintenance] |
 
 #### 17.2 Trade-off Analysis
-| Trade-off | Option A | Option B | Decision | Rationale |
-|-----------|----------|----------|----------|-----------|
-| [Performance vs Cost] | [High performance] | [Lower cost] | [Chosen option] | [Why chosen] |
+| Trade-off                     | Option A             | Option B            | Decision          | Rationale            |
+| ----------------------------- | -------------------- | ------------------- | ----------------- | -------------------- |
+| [Performance vs Cost]         | [High performance]   | [Lower cost]        | [Chosen option]   | [Why chosen]         |
 | [Consistency vs Availability] | [Strong consistency] | [High availability] | [Chosen approach] | [Business reasoning] |
 
 ### 18. Risk Assessment
 
 #### 18.1 Architecture Risks
-| Risk | Probability | Impact | Risk Score | Mitigation Strategy |
-|------|-------------|--------|------------|-------------------|
-| [Technology Risk] | High/Medium/Low | High/Medium/Low | [1-25] | [How to mitigate] |
-| [Integration Risk] | High/Medium/Low | High/Medium/Low | [1-25] | [Mitigation plan] |
-| [Performance Risk] | High/Medium/Low | High/Medium/Low | [1-25] | [Risk response] |
+| Risk               | Probability     | Impact          | Risk Score   | Mitigation Strategy |
+| ------------------ | --------------- | --------------- | ------------ | ------------------- |
+| [Technology Risk]  | High/Medium/Low | High/Medium/Low | [1-25]       | [How to mitigate]   |
+| [Integration Risk] | High/Medium/Low | High/Medium/Low | [1-25]       | [Mitigation plan]   |
+| [Performance Risk] | High/Medium/Low | High/Medium/Low | [1-25]       | [Risk response]     |
 
 #### 18.2 Contingency Plans
-| Risk Scenario | Trigger Conditions | Response Plan | Recovery Plan |
-|---------------|-------------------|---------------|---------------|
-| [System Failure] | [Failure indicators] | [Immediate response] | [Recovery steps] |
-| [Performance Degradation] | [Performance thresholds] | [Response actions] | [Performance recovery] |
+| Risk Scenario             | Trigger Conditions       | Response Plan        | Recovery Plan          |
+| ------------------------- | ------------------------ | -------------------- | ---------------------- |
+| [System Failure]          | [Failure indicators]     | [Immediate response] | [Recovery steps]       |
+| [Performance Degradation] | [Performance thresholds] | [Response actions]   | [Performance recovery] |
 
 ### 19. Implementation Roadmap
 
@@ -587,11 +587,11 @@ gantt
 ```
 
 #### 19.2 Implementation Priorities
-| Phase | Components | Duration | Dependencies | Risk Level |
-|-------|------------|----------|--------------|------------|
-| Phase 1 | [Core components] | [Timeline] | [Prerequisites] | High/Medium/Low |
+| Phase   | Components            | Duration   | Dependencies         | Risk Level      |
+| ------- | --------------------- | ---------- | -------------------- | --------------- |
+| Phase 1 | [Core components]     | [Timeline] | [Prerequisites]      | High/Medium/Low |
 | Phase 2 | [Additional features] | [Timeline] | [Phase 1 completion] | High/Medium/Low |
-| Phase 3 | [Optimization] | [Timeline] | [Phase 2 completion] | High/Medium/Low |
+| Phase 3 | [Optimization]        | [Timeline] | [Phase 2 completion] | High/Medium/Low |
 
 ### 20. Governance and Standards
 
@@ -602,11 +602,11 @@ gantt
 **Change Management**: [Architecture change process]  
 
 #### 20.2 Standards and Guidelines
-| Category | Standard | Version | Compliance Level |
-|----------|----------|---------|------------------|
-| [Coding Standards] | [Standard name] | [Version] | [Mandatory/Recommended] |
-| [Security Standards] | [Security framework] | [Version] | [Mandatory] |
-| [Integration Standards] | [API standards] | [Version] | [Mandatory] |
+| Category                | Standard             | Version   | Compliance Level        |
+| ----------------------- | -------------------- | --------- | ----------------------- |
+| [Coding Standards]      | [Standard name]      | [Version] | [Mandatory/Recommended] |
+| [Security Standards]    | [Security framework] | [Version] | [Mandatory]             |
+| [Integration Standards] | [API standards]      | [Version] | [Mandatory]             |
 
 ### 21. References and Appendices
 

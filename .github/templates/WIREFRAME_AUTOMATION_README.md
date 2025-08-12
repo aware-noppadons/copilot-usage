@@ -9,6 +9,7 @@ This system ensures 100% consistent wireframe alignment by:
 - **Detecting** misalignment issues automatically  
 - **Fixing** alignment problems with one command
 - **Enforcing** standards through Git hooks and VS Code integration
+- **⚠️ CRITICAL:** Detecting and preventing emoji/emoticon usage that breaks alignment
 
 ## 🚀 Quick Setup
 
@@ -66,13 +67,13 @@ Access via Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):
 
 ### Width Standards
 
-| Width | Use Case | Example |
-|-------|----------|---------|
-| 60    | Simple forms, dialogs | Login forms, alerts |
-| 80    | Standard content | Settings panels, profiles |
-| 100   | Complex layouts | Multi-column forms |
-| 120   | Wide tables | Data grids with 6+ columns |
-| 132   | Extra-wide dashboards | Analytics, admin panels |
+| Width   | Use Case              | Example                    |
+| ------- | --------------------- | -------------------------- |
+| 60      | Simple forms, dialogs | Login forms, alerts        |
+| 80      | Standard content      | Settings panels, profiles  |
+| 100     | Complex layouts       | Multi-column forms         |
+| 120     | Wide tables           | Data grids with 6+ columns |
+| 132     | Extra-wide dashboards | Analytics, admin panels    |
 
 ## 🛠️ API Reference
 
@@ -144,6 +145,26 @@ def detect_wireframes(content: str) -> List[Tuple[int, int, List[str]]]:
 ```
 
 ## 🚨 Common Issues & Solutions
+
+### ⚠️ CRITICAL ISSUE: Emojis/Emoticons Break Alignment
+**Cause**: Unicode emojis have variable display widths but appear as single characters  
+**Symptoms**: Wireframes appear misaligned despite looking correct in code  
+**Examples**: 🏠 📊 ✅ ❌ 👥 📄 🔄 take 1.5-2 character spaces  
+
+**Solution**: Replace ALL emojis with ASCII alternatives:
+```
+❌ │ 🏠 Dashboard   📊 Stats    │  ← BREAKS ALIGNMENT  
+✅ │ [H] Dashboard  [*] Stats   │  ← PERFECT ALIGNMENT  
+```
+
+**Approved Alternatives:**
+- 🏠 → `[H]` (Home)  
+- 📊 → `[*]` (Stats)  
+- ✅ → `[Y]` (Yes/Active)  
+- ❌ → `[N]` (No/Error)  
+- 👥 → `[U]` (Users)  
+
+**See:** `.github/templates/WIREFRAME_STANDARDS.md` for complete mapping
 
 ### Issue: "Line width mismatch"
 **Cause**: Manual character counting errors  

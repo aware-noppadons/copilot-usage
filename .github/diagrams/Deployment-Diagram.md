@@ -91,38 +91,38 @@ flowchart TD
 
 ### 4. ASCII Alternative
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     Cloud Environment                       │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
-│  │Web Server 1 │  │Web Server 2 │  │Load Balancer        │  │
-│  │nginx:latest │  │nginx:latest │  │HAProxy              │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
-│         │                 │                   │             │
-│         └─────────────────┼───────────────────┘             │
-│                           │                                 │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐  │
-│  │App Server 1 │  │App Server 2 │  │Cache Server         │  │
-│  │node:18      │  │node:18      │  │Redis:7              │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘  │
-│         │                 │                   │             │
-│         └─────────────────┼───────────────────┘             │
-│                           │                                 │
-│  ┌─────────────────────────────────────────────────────────┐ │
-│  │Database Cluster                                         │ │
-│  │Primary: PostgreSQL 15   Replica: PostgreSQL 15         │ │
-│  └─────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                     Cloud Environment                                        │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐                   │
+│  │Web Server 1 │  │Web Server 2 │  │Load Balancer        │                   │
+│  │nginx:latest │  │nginx:latest │  │HAProxy              │                   │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘                   │
+│         │                 │                   │                              │
+│         └─────────────────┼───────────────────┘                              │
+│                           │                                                  │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐                   │
+│  │App Server 1 │  │App Server 2 │  │Cache Server         │                   │
+│  │node:18      │  │node:18      │  │Redis:7              │                   │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘                   │
+│         │                 │                   │                              │
+│         └─────────────────┼───────────────────┘                              │
+│                           │                                                  │
+│  ┌─────────────────────────────────────────────────────────┐                 │
+│  │Database Cluster                                         │                 │
+│  │Primary: PostgreSQL 15   Replica: PostgreSQL 15          │                 │
+│  └─────────────────────────────────────────────────────────┘                 │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### 5. Deployment Inventory
-| Node/Container | Image/Version | Resources | Replicas | Purpose |
-|----------------|---------------|-----------|----------|---------|
-| [Component] | [Image:Tag] | [CPU/Memory] | [Count] | [Purpose] |
+| Node/Container   | Image/Version   | Resources    | Replicas   | Purpose   |
+| ---------------- | --------------- | ------------ | ---------- | --------- |
+| [Component]      | [Image:Tag]     | [CPU/Memory] | [Count]    | [Purpose] |
 
 ### 6. Infrastructure Specifications
-| Component | Provider | Instance Type | Storage | Network | Cost/Month |
-|-----------|----------|---------------|---------|---------|------------|
-| [Component] | [Provider] | [Type] | [Storage] | [Network] | [Cost] |
+| Component   | Provider   | Instance Type   | Storage   | Network   | Cost/Month   |
+| ----------- | ---------- | --------------- | --------- | --------- | ------------ |
+| [Component] | [Provider] | [Type]          | [Storage] | [Network] | [Cost]       |
 
 ### 7. Container Configuration
 #### [Container Name]
@@ -159,14 +159,14 @@ spec:
 ```
 
 ### 8. Service Configuration
-| Service | Type | Port | Target Port | Load Balancer | SSL/TLS |
-|---------|------|------|-------------|---------------|---------|
-| [Service] | [Type] | [Port] | [Target] | [LB Type] | [SSL Config] |
+| Service   | Type   | Port   | Target Port   | Load Balancer   | SSL/TLS      |
+| --------- | ------ | ------ | ------------- | --------------- | ------------ |
+| [Service] | [Type] | [Port] | [Target]      | [LB Type]       | [SSL Config] |
 
 ### 9. Storage Configuration
-| Storage Type | Provider | Size | Performance | Backup Strategy | Access Pattern |
-|--------------|----------|------|-------------|-----------------|----------------|
-| [Storage] | [Provider] | [Size] | [IOPS] | [Backup] | [Access] |
+| Storage Type   | Provider   | Size   | Performance   | Backup Strategy   | Access Pattern   |
+| -------------- | ---------- | ------ | ------------- | ----------------- | ---------------- |
+| [Storage]      | [Provider] | [Size] | [IOPS]        | [Backup]          | [Access]         |
 
 ### 10. Network Configuration
 #### Ingress Configuration
@@ -197,9 +197,9 @@ spec:
 ```
 
 ### 11. Environment Variables & Secrets
-| Variable/Secret | Type | Source | Purpose | Rotation Policy |
-|-----------------|------|--------|---------|-----------------|
-| [Name] | [Config/Secret] | [Source] | [Purpose] | [Policy] |
+| Variable/Secret   | Type            | Source   | Purpose   | Rotation Policy   |
+| ----------------- | --------------- | -------- | --------- | ----------------- |
+| [Name]            | [Config/Secret] | [Source] | [Purpose] | [Policy]          |
 
 ### 12. Scaling Configuration
 #### Horizontal Pod Autoscaler
@@ -225,9 +225,9 @@ spec:
 ```
 
 ### 13. Monitoring & Health Checks
-| Component | Health Check Endpoint | Metrics Endpoint | Log Level | Alert Thresholds |
-|-----------|----------------------|------------------|-----------|------------------|
-| [Component] | [Health URL] | [Metrics URL] | [Level] | [Thresholds] |
+| Component   | Health Check Endpoint  | Metrics Endpoint   | Log Level   | Alert Thresholds   |
+| ----------- | ---------------------- | ------------------ | ----------- | ------------------ |
+| [Component] | [Health URL]           | [Metrics URL]      | [Level]     | [Thresholds]       |
 
 ### 14. Disaster Recovery
 #### Backup Strategy

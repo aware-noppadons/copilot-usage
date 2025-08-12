@@ -40,16 +40,15 @@ flowchart LR
 
 ### 4. ASCII Alternative (for simple systems)
 ```
-    ┌─────────────┐       ┌─────────────────┐       ┌─────────────┐
-    │    User     │──────▶│   [System]      │──────▶│ External    │
-    │             │       │                 │       │ System      │
-    └─────────────┘       └─────────────────┘       └─────────────┘
-                                    │
-                                    ▼
-                          ┌─────────────────┐
-                          │ Another External│
-                          │ System          │
-                          └─────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│   │    User     │──────▶│   [System]      │──────▶│ External                 │
+│   │             │       │                 │       │ System                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+│                                                                              │
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         │ Another Externa                                    │
+│                         │ System                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### 5. System Boundary
@@ -58,14 +57,14 @@ flowchart LR
 - **Users**: Different types of users and their access patterns
 
 ### 6. External Entities
-| Entity | Type | Description | Interface |
-|--------|------|-------------|-----------|
+| Entity        | Type          | Description   | Interface        |
+| ------------- | ------------- | ------------- | ---------------- |
 | [Entity Name] | [User/System] | [Description] | [Interface Type] |
 
 ### 7. Relationships & Data Flow
-| From | To | Relationship | Protocol/Method | Data Exchanged |
-|------|----|--------------|-----------------| ---------------|
-| [Source] | [Target] | [Description] | [Protocol] | [Data Description] |
+| From     | To       | Relationship   | Protocol/Method   | Data Exchanged     |
+| -------- | -------- | -------------- | ----------------- | ------------------ |
+| [Source] | [Target] | [Description]  | [Protocol]        | [Data Description] |
 
 ### 8. Key Assumptions
 - List any assumptions made about external systems

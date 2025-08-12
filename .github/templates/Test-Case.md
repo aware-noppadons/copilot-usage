@@ -33,23 +33,23 @@ Provides a comprehensive framework for documenting test cases that ensure thorou
 ### 4. Test Environment Requirements
 
 #### 4.1 System Requirements
-| Component | Requirement | Version | Configuration |
-|-----------|-------------|---------|---------------|
-| Operating System | [OS requirement] | [Version] | [Special config] |
-| Browser | [Browser requirement] | [Version] | [Settings] |
-| Database | [Database requirement] | [Version] | [Schema version] |
-| Application | [App requirement] | [Version] | [Environment] |
+| Component        | Requirement            | Version   | Configuration    |
+| ---------------- | ---------------------- | --------- | ---------------- |
+| Operating System | [OS requirement]       | [Version] | [Special config] |
+| Browser          | [Browser requirement]  | [Version] | [Settings]       |
+| Database         | [Database requirement] | [Version] | [Schema version] |
+| Application      | [App requirement]      | [Version] | [Environment]    |
 
 #### 4.2 Test Data Requirements
-| Data Type | Description | Source | Refresh Required |
-|-----------|-------------|--------|------------------|
-| User Accounts | [User profiles needed] | [Data source] | [Yes/No] |
-| Master Data | [Reference data needed] | [Data source] | [Yes/No] |
-| Transaction Data | [Sample transactions] | [Data source] | [Yes/No] |
+| Data Type        | Description             | Source        | Refresh Required   |
+| ---------------- | ----------------------- | ------------- | ------------------ |
+| User Accounts    | [User profiles needed]  | [Data source] | [Yes/No]           |
+| Master Data      | [Reference data needed] | [Data source] | [Yes/No]           |
+| Transaction Data | [Sample transactions]   | [Data source] | [Yes/No]           |
 
 #### 4.3 External Dependencies
-| Dependency | Type | Availability | Backup Plan |
-|------------|------|--------------|-------------|
+| Dependency        | Type                   | Availability     | Backup Plan            |
+| ----------------- | ---------------------- | ---------------- | ---------------------- |
 | [External system] | [API/Database/Service] | [When available] | [Alternative approach] |
 
 ### 5. Test Objective
@@ -116,24 +116,24 @@ flowchart TD
 ```
 
 #### 8.2 Main Test Flow
-| Step | Action | Input Data | Expected Result | Actual Result | Status |
-|------|--------|------------|-----------------|---------------|--------|
-| 1 | [Detailed action to perform] | [Specific input values] | [Expected system response] | [To be filled during execution] | [Pass/Fail/N/A] |
-| 2 | [Next action] | [Input data] | [Expected result] | [Actual result] | [Status] |
-| 3 | [Continue with steps] | [Data] | [Result] | [Actual] | [Status] |
+| Step   | Action                       | Input Data              | Expected Result            | Actual Result                   | Status          |
+| ------ | ---------------------------- | ----------------------- | -------------------------- | ------------------------------- | --------------- |
+| 1      | [Detailed action to perform] | [Specific input values] | [Expected system response] | [To be filled during execution] | [Pass/Fail/N/A] |
+| 2      | [Next action]                | [Input data]            | [Expected result]          | [Actual result]                 | [Status]        |
+| 3      | [Continue with steps]        | [Data]                  | [Result]                   | [Actual]                        | [Status]        |
 
 #### 8.3 Alternative Flows
 **Alternative Flow 1: [Scenario Name]**
-| Step | Action | Input Data | Expected Result |
-|------|--------|------------|-----------------|
-| A1 | [Alternative action] | [Alt input] | [Alt expected result] |
-| A2 | [Continue alt flow] | [Alt data] | [Alt result] |
+| Step   | Action               | Input Data   | Expected Result       |
+| ------ | -------------------- | ------------ | --------------------- |
+| A1     | [Alternative action] | [Alt input]  | [Alt expected result] |
+| A2     | [Continue alt flow]  | [Alt data]   | [Alt result]          |
 
 **Alternative Flow 2: [Error Scenario]**
-| Step | Action | Input Data | Expected Result |
-|------|--------|------------|-----------------|
-| E1 | [Error condition action] | [Invalid input] | [Error message/handling] |
-| E2 | [System recovery] | [Recovery action] | [System stable state] |
+| Step   | Action                   | Input Data        | Expected Result          |
+| ------ | ------------------------ | ----------------- | ------------------------ |
+| E1     | [Error condition action] | [Invalid input]   | [Error message/handling] |
+| E2     | [System recovery]        | [Recovery action] | [System stable state]    |
 
 ### 9. Test Validation
 
@@ -192,15 +192,15 @@ flowchart TD
 **Performance Metrics**: [If applicable]  
 
 #### 11.3 Detailed Results
-| Step | Status | Actual Result | Comments | Defect ID |
-|------|--------|---------------|----------|-----------|
-| 1 | Pass/Fail | [What actually happened] | [Additional notes] | [DEF-XXX] |
-| 2 | Pass/Fail | [Actual result] | [Comments] | [Defect ID] |
+| Step   | Status    | Actual Result            | Comments           | Defect ID   |
+| ------ | --------- | ------------------------ | ------------------ | ----------- |
+| 1      | Pass/Fail | [What actually happened] | [Additional notes] | [DEF-XXX]   |
+| 2      | Pass/Fail | [Actual result]          | [Comments]         | [Defect ID] |
 
 ### 12. Defect Information
-| Defect ID | Severity | Priority | Description | Status | Resolution |
-|-----------|----------|----------|-------------|--------|------------|
-| DEF-001 | Critical/High/Medium/Low | P1/P2/P3/P4 | [Defect description] | Open/Fixed/Closed | [Resolution details] |
+| Defect ID   | Severity                 | Priority    | Description          | Status            | Resolution           |
+| ----------- | ------------------------ | ----------- | -------------------- | ----------------- | -------------------- |
+| DEF-001     | Critical/High/Medium/Low | P1/P2/P3/P4 | [Defect description] | Open/Fixed/Closed | [Resolution details] |
 
 ### 13. Test Evidence
 **Screenshots**: [Links to screenshots or attach images]  
@@ -216,19 +216,19 @@ flowchart TD
 **Automation Notes**: [Special considerations for automation]  
 
 #### Automation Feasibility
-| Criteria | Assessment | Comments |
-|----------|------------|----------|
-| Repeatability | High/Medium/Low | [Assessment notes] |
-| Complexity | High/Medium/Low | [Complexity factors] |
-| ROI | High/Medium/Low | [Return on investment] |
-| Maintenance | High/Medium/Low | [Maintenance effort] |
+| Criteria      | Assessment      | Comments               |
+| ------------- | --------------- | ---------------------- |
+| Repeatability | High/Medium/Low | [Assessment notes]     |
+| Complexity    | High/Medium/Low | [Complexity factors]   |
+| ROI           | High/Medium/Low | [Return on investment] |
+| Maintenance   | High/Medium/Low | [Maintenance effort]   |
 
 ### 15. Risk Assessment
-| Risk Type | Risk Description | Probability | Impact | Mitigation |
-|-----------|------------------|-------------|--------|------------|
-| Test Execution | [Execution risk] | High/Medium/Low | High/Medium/Low | [How to mitigate] |
-| Environment | [Environment risk] | High/Medium/Low | High/Medium/Low | [Mitigation plan] |
-| Data | [Data-related risk] | High/Medium/Low | High/Medium/Low | [Risk mitigation] |
+| Risk Type      | Risk Description    | Probability     | Impact          | Mitigation        |
+| -------------- | ------------------- | --------------- | --------------- | ----------------- |
+| Test Execution | [Execution risk]    | High/Medium/Low | High/Medium/Low | [How to mitigate] |
+| Environment    | [Environment risk]  | High/Medium/Low | High/Medium/Low | [Mitigation plan] |
+| Data           | [Data-related risk] | High/Medium/Low | High/Medium/Low | [Risk mitigation] |
 
 ### 16. Performance Benchmarks
 **Response Time**: [Acceptable response time]  
@@ -253,20 +253,20 @@ flowchart TD
 - [ ] Mobile accessibility
 
 ### 19. Cross-Platform Testing
-| Platform | Browser/OS | Version | Status | Comments |
-|----------|------------|---------|--------|----------|
-| Desktop | Chrome | Latest | Pass/Fail | [Notes] |
-| Desktop | Firefox | Latest | Pass/Fail | [Notes] |
-| Desktop | Safari | Latest | Pass/Fail | [Notes] |
-| Mobile | iOS Safari | Latest | Pass/Fail | [Notes] |
-| Mobile | Android Chrome | Latest | Pass/Fail | [Notes] |
+| Platform   | Browser/OS     | Version   | Status    | Comments   |
+| ---------- | -------------- | --------- | --------- | ---------- |
+| Desktop    | Chrome         | Latest    | Pass/Fail | [Notes]    |
+| Desktop    | Firefox        | Latest    | Pass/Fail | [Notes]    |
+| Desktop    | Safari         | Latest    | Pass/Fail | [Notes]    |
+| Mobile     | iOS Safari     | Latest    | Pass/Fail | [Notes]    |
+| Mobile     | Android Chrome | Latest    | Pass/Fail | [Notes]    |
 
 ### 20. Review and Approval
-| Review Type | Reviewer | Review Date | Comments | Status |
-|-------------|----------|-------------|----------|--------|
-| Technical Review | [Technical Lead] | [Date] | [Comments] | Approved/Changes Required |
-| Business Review | [Business Analyst] | [Date] | [Comments] | Approved/Changes Required |
-| Final Approval | [Test Manager] | [Date] | [Comments] | Approved/Rejected |
+| Review Type      | Reviewer           | Review Date   | Comments   | Status                    |
+| ---------------- | ------------------ | ------------- | ---------- | ------------------------- |
+| Technical Review | [Technical Lead]   | [Date]        | [Comments] | Approved/Changes Required |
+| Business Review  | [Business Analyst] | [Date]        | [Comments] | Approved/Changes Required |
+| Final Approval   | [Test Manager]     | [Date]        | [Comments] | Approved/Rejected         |
 
 ### 21. Test Metrics
 **Test Coverage**: [Percentage of requirements covered]  
