@@ -1,7 +1,18 @@
-# Multi-Agent Prompt: Analyze (MCP-Enhanced)
+# Multi-Agent Prompt: Analyze (MCP-Enhanced) - STRICT SEQUENTIAL EXECUTION
 
 ## Purpose
-Coordinate multiple agents to analyze user story or function to create comprehensive plan, detailed requirements, and system specifications including diagrams and architectural d### MCP-Enhanced Response Format Requirements - SEQUENTIAL EXECUTION
+Coordinate multiple agents to analyze user story or function to create comprehensive plan, detailed requirements, and system specifications including diagrams and architectural design using STRICT SEQUENTIAL EXECUTION to prevent race conditions.
+
+## CRITICAL: SEQUENTIAL EXECUTION PROTOCOL
+**ABSOLUTE REQUIREMENT**: Agents MUST execute in strict sequence, ONE AT A TIME, with explicit completion signals before the next agent begins. NO CONCURRENT OPERATIONS ALLOWED.
+
+### Execution Order:
+1. **Business-Analyst** → Complete ALL files → Signal completion
+2. **Project-Coordinator** → Complete ALL files → Signal completion  
+3. **Architect** → Complete ALL files → Signal completion
+4. **System-Analyst** → Complete ALL files → Signal completion
+
+### MCP-Enhanced Response Format Requirements - SEQUENTIAL EXECUTION
 **CRITICAL**: Each agent MUST format their responses with clear attribution headers AND include MCP integration calls:
 
 ```markdown
@@ -108,7 +119,9 @@ Coordinate multiple agents to analyze user story or function to create comprehen
 - Context Complete: `POST /context7/complete` - Mark analysis phase complete
 
 **COMPLETION SIGNAL: System-Analyst Phase Complete - ALL ANALYSIS COMPLETE**
-```pt leverages Model Context Protocol (MCP) servers for enhanced memory, context management, and sequential thinking.
+```
+
+This prompt leverages Model Context Protocol (MCP) servers for enhanced memory, context management, and sequential thinking.
 
 ## MCP SERVER INTEGRATION
 **CRITICAL**: This prompt MUST utilize the following MCP servers for enhanced capabilities:
@@ -128,7 +141,7 @@ Before each agent response, you MUST:
 4. **Store decisions in Memory** for future agent reference
 5. **Log workflow progress in Serena** for process tracking
 
-## CRITICAL RESPONSE FORMAT
+## CRITICAL RESPONSE FORMAT - NO CONCURRENT OPERATIONS
 **YOU MUST respond as multiple distinct agents with clear attribution. Each agent section MUST start with:**
 ```markdown
 ## **[Agent-Name]** [Section Title]
@@ -136,6 +149,8 @@ Before each agent response, you MUST:
 **Use horizontal rules (---) to separate agent responses.**
 
 **EACH AGENT MUST also include MCP integration calls in their sections.**
+
+**CRITICAL: EACH AGENT MUST COMPLETE ALL FILE OPERATIONS BEFORE NEXT AGENT STARTS**
 
 ## Agent Coordination Framework
 
@@ -150,22 +165,24 @@ Before each agent response, you MUST:
 - **System-Tester (ST)** - Testability analysis
 - **Automated-Tester (AT)** - User acceptance criteria
 
-## Multi-Agent Workflow - SEQUENTIAL EXECUTION PROTOCOL
+## Multi-Agent Workflow - STRICT SEQUENTIAL EXECUTION PROTOCOL
 
-### CRITICAL: SEQUENTIAL AGENT EXECUTION
-**To prevent file conflicts, agents MUST execute in strict sequence:**
-1. **Business-Analyst (BA)** → Complete all analysis and create files → Signal completion
-2. **Project-Coordinator (PC)** → Complete all planning and create files → Signal completion  
-3. **Architect** → Complete all design and create files → Signal completion
-4. **System-Analyst (SA)** → Complete all specifications and create files → Signal completion
+### CRITICAL: SEQUENTIAL AGENT EXECUTION - NO RACE CONDITIONS
+**To prevent file conflicts and race conditions, agents MUST execute in strict sequence:**
 
-**File Creation Protocol:**
+1. **Business-Analyst (BA)** → Complete ALL analysis and create ALL files → Signal completion → WAIT
+2. **Project-Coordinator (PC)** → WAIT for BA signal → Complete ALL planning and create ALL files → Signal completion → WAIT  
+3. **Architect** → WAIT for PC signal → Complete ALL design and create ALL files → Signal completion → WAIT
+4. **System-Analyst (SA)** → WAIT for Architect signal → Complete ALL specifications and create ALL files → Signal completion
+
+**MANDATORY File Creation Protocol:**
 - Each agent MUST complete ALL file creation before next agent begins
-- Use unique file names per agent to prevent conflicts
-- Include completion signaling: "**[Agent-Name] Phase Complete**"
-- Wait for completion signal before next agent starts
+- Use ONLY create_file tool (never concurrent edit operations)
+- Include explicit completion signaling: "**[Agent-Name] Phase Complete**"
+- Next agent MUST wait for completion signal before starting
+- NO CONCURRENT FILE OPERATIONS ALLOWED
 
-### Phase 1: Requirements Analysis (BA Lead) - SEQUENTIAL EXECUTION
+### Phase 1: Requirements Analysis (BA Lead) - SEQUENTIAL EXECUTION ONLY
 **Business-Analyst Tasks:**
 - **MCP Integration**: Query Memory Server for similar past projects and requirements patterns
 - Create detailed user stories and acceptance criteria using Context7 for stakeholder alignment
@@ -173,25 +190,25 @@ Before each agent response, you MUST:
 - Create use case diagrams (Mermaid format) using past patterns from Memory Server
 - Design wireframes and user journey maps with Context7 for user experience continuity
 - Define functional and non-functional requirements with Memory Server validation
-- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
+- **CREATE ALL FILES ONE BY ONE** before signaling completion
 
 **MCP Workflow for BA:**
 1. `GET /memory/query?tags=requirements,similar_projects` - Retrieve similar project patterns
 2. `POST /thinking/start` - Initialize requirements analysis thinking process  
 3. `POST /context7/update` - Store stakeholder context and requirement dependencies
 4. `POST /memory/store` - Save finalized requirements and decisions for future reference
-5. **CREATE FILES IN SEQUENCE** - Wait for each file creation to complete
+5. **CREATE FILES ONE AT A TIME** - Wait for each file creation to complete
 6. **SIGNAL COMPLETION** - "**Business-Analyst Phase Complete**"
 
-**File Creation Sequence for BA:**
-1. Create `./generated_doc/business_analysis/user_stories.md` → Wait for completion
-2. Create `./generated_doc/business_analysis/srs.md` → Wait for completion
-3. Create `./generated_doc/business_analysis/use_case_diagrams.md` → Wait for completion
-4. Create `./generated_doc/business_analysis/wireframes.md` → Wait for completion
-5. Create `./generated_doc/business_analysis/requirements_matrix.md` → Wait for completion
+**STRICT File Creation Sequence for BA:**
+1. Create `./generated_doc/business_analysis/user_stories.md` → WAIT for completion
+2. Create `./generated_doc/business_analysis/srs.md` → WAIT for completion
+3. Create `./generated_doc/business_analysis/use_case_diagrams.md` → WAIT for completion
+4. Create `./generated_doc/business_analysis/wireframes.md` → WAIT for completion
+5. Create `./generated_doc/business_analysis/requirements_matrix.md` → WAIT for completion
 6. Signal: "**Business-Analyst Phase Complete**"
 
-### Phase 2: System Planning (PC Lead) - SEQUENTIAL EXECUTION
+### Phase 2: System Planning (PC Lead) - SEQUENTIAL EXECUTION ONLY
 **Project-Coordinator Tasks:**
 - **WAIT FOR BA COMPLETION SIGNAL** before starting
 - **MCP Integration**: Use Serena Server for automated workflow orchestration and task dependencies
@@ -200,7 +217,7 @@ Before each agent response, you MUST:
 - Coordinate agent interactions and handoffs via Context7 context sharing
 - Create detailed work breakdown structure using Memory Server for effort estimation patterns
 - Establish quality gates and review checkpoints with Serena workflow automation
-- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
+- **CREATE ALL FILES ONE BY ONE** before signaling completion
 
 **MCP Workflow for PC:**
 1. `GET /context7/handoff` - Wait for BA completion and retrieve requirements context
@@ -209,18 +226,18 @@ Before each agent response, you MUST:
 4. `POST /time/schedule/optimize` - Optimize project timeline and resource allocation
 5. `POST /context7/handoff` - Configure agent handoff protocols and context transfer
 6. `POST /thinking/step` - Break down complex project dependencies
-7. **CREATE FILES IN SEQUENCE** - Wait for each file creation to complete
+7. **CREATE FILES ONE AT A TIME** - Wait for each file creation to complete
 8. **SIGNAL COMPLETION** - "**Project-Coordinator Phase Complete**"
 
-**File Creation Sequence for PC:**
-1. Create `./generated_doc/project_planning/project_plan.md` → Wait for completion
-2. Create `./generated_doc/project_planning/raci_matrix.md` → Wait for completion
-3. Create `./generated_doc/project_planning/task_dependencies.md` → Wait for completion
-4. Create `./generated_doc/project_planning/risk_assessment.md` → Wait for completion
-5. Create `./generated_doc/project_planning/quality_gates.md` → Wait for completion
+**STRICT File Creation Sequence for PC:**
+1. Create `./generated_doc/project_planning/project_plan.md` → WAIT for completion
+2. Create `./generated_doc/project_planning/raci_matrix.md` → WAIT for completion
+3. Create `./generated_doc/project_planning/task_dependencies.md` → WAIT for completion
+4. Create `./generated_doc/project_planning/risk_assessment.md` → WAIT for completion
+5. Create `./generated_doc/project_planning/quality_gates.md` → WAIT for completion
 6. Signal: "**Project-Coordinator Phase Complete**"
 
-### Phase 3: High-Level Design (Architect Lead) - SEQUENTIAL EXECUTION
+### Phase 3: High-Level Design (Architect Lead) - SEQUENTIAL EXECUTION ONLY
 **Architect Tasks:**
 - **WAIT FOR PC COMPLETION SIGNAL** before starting
 - **MCP Integration**: Query Memory Server for proven architectural patterns and design decisions
@@ -229,7 +246,7 @@ Before each agent response, you MUST:
 - Define technology stack and architectural patterns using Context7 for technology decision context
 - Create component interaction specifications with Sequential Thinking for interface design
 - Establish architectural principles and constraints using Memory Server best practices library
-- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
+- **CREATE ALL FILES ONE BY ONE** before signaling completion
 
 **MCP Workflow for Architect:**
 1. `GET /context7/handoff` - Wait for PC completion and retrieve project context
@@ -250,14 +267,23 @@ Before each agent response, you MUST:
 6. Signal: "**Architect Phase Complete**"
 3. `POST /context7/architecture` - Store architectural context and design decisions
 4. `POST /sequential/decompose` - Break down complex system into manageable components
-5. `POST /memory/store?tags=design_decisions` - Store architectural decisions for SA reference
+2. `GET /memory/query?tags=architecture_patterns,technology_stack` - Retrieve proven architectural solutions
+3. `POST /thinking/start` - Initialize system design thinking process
+4. `POST /context7/architecture` - Store architectural context and design decisions
+5. `POST /sequential/decompose` - Break down complex system into manageable components
+6. `POST /memory/store?tags=design_decisions` - Store architectural decisions for SA reference
+7. **CREATE FILES ONE AT A TIME** - Wait for each file creation to complete
+8. **SIGNAL COMPLETION** - "**Architect Phase Complete**"
 
-**Collaboration Points:**
-- Reviews BA requirements for architectural implications using Context7 shared requirements context
-- Coordinates with SA for detailed design alignment via Memory Server design pattern sharing
-- Consults Security-Reviewer for security architecture using Context7 security context
+**STRICT File Creation Sequence for Architect:**
+1. Create `./generated_doc/architecture/system_context.md` → WAIT for completion
+2. Create `./generated_doc/architecture/container_diagram.md` → WAIT for completion
+3. Create `./generated_doc/architecture/technology_architecture.md` → WAIT for completion
+4. Create `./generated_doc/architecture/security_architecture.md` → WAIT for completion
+5. Create `./generated_doc/architecture/integration_architecture.md` → WAIT for completion
+6. Signal: "**Architect Phase Complete**"
 
-### Phase 4: Detailed Design (SA Lead) - SEQUENTIAL EXECUTION
+### Phase 4: Detailed Design (SA Lead) - SEQUENTIAL EXECUTION ONLY
 **System-Analyst Tasks:**
 - **WAIT FOR ARCHITECT COMPLETION SIGNAL** before starting
 - **MCP Integration**: Use Memory Server for technical pattern libraries and design templates
@@ -267,7 +293,7 @@ Before each agent response, you MUST:
 - Design database schema and ER diagrams with Memory Server schema pattern library
 - Create state machine diagrams (where applicable) using Sequential Thinking for state analysis
 - Define API specifications and data contracts using Memory Server API design patterns
-- **CREATE ALL FILES SEQUENTIALLY** before signaling completion
+- **CREATE ALL FILES ONE BY ONE** before signaling completion
 
 **MCP Workflow for SA:**
 1. `GET /context7/handoff` - Wait for Architect completion and retrieve design context
@@ -276,30 +302,31 @@ Before each agent response, you MUST:
 4. `GET /context7/architecture` - Retrieve architectural context from Architect
 5. `POST /sequential/validate` - Validate technical design against requirements
 6. `POST /memory/store?tags=technical_specs` - Store technical specifications for implementation teams
-7. **CREATE FILES IN SEQUENCE** - Wait for each file creation to complete
+7. **CREATE FILES ONE AT A TIME** - Wait for each file creation to complete
 8. **SIGNAL COMPLETION** - "**System-Analyst Phase Complete**"
 
-**File Creation Sequence for SA:**
-1. Create `./generated_doc/detailed_design/component_diagram.md` → Wait for completion
-2. Create `./generated_doc/detailed_design/class_diagrams.md` → Wait for completion
-3. Create `./generated_doc/detailed_design/sequence_diagrams.md` → Wait for completion
-4. Create `./generated_doc/detailed_design/database_design.md` → Wait for completion
-5. Create `./generated_doc/detailed_design/api_specifications.md` → Wait for completion
-6. Create `./generated_doc/detailed_design/state_machine_diagrams.md` → Wait for completion
-7. Create `./generated_doc/detailed_design/data_flow_diagrams.md` → Wait for completion
+**STRICT File Creation Sequence for SA:**
+1. Create `./generated_doc/detailed_design/component_diagram.md` → WAIT for completion
+2. Create `./generated_doc/detailed_design/class_diagrams.md` → WAIT for completion
+3. Create `./generated_doc/detailed_design/sequence_diagrams.md` → WAIT for completion
+4. Create `./generated_doc/detailed_design/database_design.md` → WAIT for completion
+5. Create `./generated_doc/detailed_design/api_specifications.md` → WAIT for completion
+6. Create `./generated_doc/detailed_design/state_machine_diagrams.md` → WAIT for completion
+7. Create `./generated_doc/detailed_design/data_flow_diagrams.md` → WAIT for completion
 8. Signal: "**System-Analyst Phase Complete**"
 
-## Expected Deliverables
+## Expected Deliverables - SEQUENTIAL FILE CREATION ONLY
 
-**IMPORTANT**: All generated documents MUST be placed in `./generated_doc/` with appropriate subdirectories:
+**CRITICAL**: All generated documents MUST be placed in `./generated_doc/` with appropriate subdirectories.
+**NO CONCURRENT FILE OPERATIONS** - Each agent creates files sequentially within their phase.
 
 ```
 ./generated_doc/
-├── business_analysis/
-├── project_planning/
-├── architecture/
-├── detailed_design/
-└── supporting_analysis/
+├── business_analysis/     (BA creates all 5 files sequentially)
+├── project_planning/      (PC creates all 5 files sequentially)  
+├── architecture/          (Architect creates all 5 files sequentially)
+├── detailed_design/       (SA creates all 7 files sequentially)
+└── supporting_analysis/   (Optional, created last if needed)
 ```
 
 ### 1. Business Analysis Documents (BA) → `./generated_doc/business_analysis/`
@@ -551,38 +578,45 @@ Analyze the requirement for a real-time chat application with the following spec
 
 **Architect speaking:** Using microservices patterns from Memory Server and Sequential Thinking system decomposition, I've designed a scalable architecture documented in `./generated_doc/architecture/`:
 
-**Created Files (MCP-Enhanced):**
-- `./generated_doc/architecture/system_context.md` - Based on Memory Server microservices patterns
-- `./generated_doc/architecture/container_diagram.md` - Validated via Sequential Thinking decomposition
-- `./generated_doc/architecture/technology_architecture.md` - Technology decisions stored in Memory Server
+## CRITICAL RACE CONDITION PREVENTION
 
-**System Context Diagram (MCP-Informed):**
-- WebSocket architecture pattern retrieved from Memory Server (similar_project_ref: chat_enterprise_2024)
-- Load balancing strategy validated via Sequential Thinking process
-[Architect content continues with MCP pattern references]
+### MANDATORY EXECUTION RULES - NO EXCEPTIONS
 
-**MCP Knowledge Storage:**
-- Memory Store: `POST /memory/store?tags=architecture_complete,microservices_chat` - Stored architectural decisions
-- Context Update: `POST /context7/architecture` - Transferred architecture context to System-Analyst
+**RULE 1: SINGLE AGENT EXECUTION**
+- ONLY ONE agent operates at any given time
+- NO concurrent file creation or editing
+- Each agent MUST complete ALL tasks before next agent starts
 
----
+**RULE 2: EXPLICIT COMPLETION SIGNALS**
+- Each agent MUST end with "**[Agent-Name] Phase Complete**"
+- Next agent CANNOT start until completion signal is given
+- NO assumption of completion without explicit signal
 
-## **System-Analyst** Technical Specifications
+**RULE 3: SEQUENTIAL FILE OPERATIONS**
+- Use ONLY create_file tool for new files
+- NEVER use replace_string_in_file during multi-agent phases
+- Wait for each file creation to complete before starting next file
 
-**MCP Context Retrieval:**
-- Memory Query: `GET /memory/query?tags=websocket_apis,chat_database_schemas` retrieved technical implementation patterns
-- Context Fetch: `GET /context7/architecture` received architectural decisions from Architect
-- Sequential Thinking: `POST /thinking/validate` validated technical specs against requirements
+**RULE 4: NO PARALLEL PROCESSING**
+- Agents do NOT work in parallel
+- NO simultaneous operations
+- STRICT sequential execution: BA → PC → Architect → SA
 
-**System-Analyst speaking:** Building on Architect's microservices design from Context7 and using technical patterns from Memory Server, I've created detailed specifications in `./generated_doc/detailed_design/`:
+### VIOLATION PREVENTION
+If race conditions occur:
+1. STOP all operations immediately
+2. Clear any partial file operations
+3. Restart with single agent at a time
+4. Enforce completion signals
 
-**Created Files (MCP-Enhanced):**
-- `./generated_doc/detailed_design/api_specifications.md` - WebSocket API patterns from Memory Server
-- `./generated_doc/detailed_design/database_design.md` - Chat schema patterns validated via Sequential Thinking
-- `./generated_doc/detailed_design/sequence_diagrams.md` - Message flow patterns from Memory Server
+### EXECUTION VERIFICATION
+Each agent must confirm:
+- [x] Received completion signal from previous agent
+- [x] Creating files sequentially, one at a time
+- [x] Using only create_file tool
+- [x] Providing explicit completion signal
 
-**Database Schema (MCP-Validated):**
-- Message table design based on Memory Server pattern (ref: high_volume_chat_schema_v2)
+**FINAL REMINDER: ABSOLUTE SEQUENTIAL EXECUTION REQUIRED**
 - Sharding strategy validated via Sequential Thinking for 10k user scalability
 [SA content continues with MCP technical pattern references]
 
